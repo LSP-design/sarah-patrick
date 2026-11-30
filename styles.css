@@ -1642,11 +1642,12 @@ body.overlay-open { overflow: hidden; }
   display: block;
   max-width: 410px;
   margin: 0 auto;
-  padding: 0;
+  padding: 4px 14px;
   color: var(--action-green);
-  background: transparent;
-  box-shadow: none;
+  background: rgba(251, 248, 241, .86);
+  box-shadow: 0 4px 14px rgba(37, 42, 30, .12);
   font: italic 15px/1.45 'Playfair Display', serif;
+  text-shadow: none;
 }
 
 .hero-bottom-bar {
@@ -1673,6 +1674,16 @@ body.overlay-open { overflow: hidden; }
   color: var(--action-gold);
   background: var(--action-green);
   border-color: var(--action-green);
+}
+
+@media (min-width: 901px) {
+  .hero-bottom-bar {
+    bottom: 22%;
+  }
+
+  .hero-content {
+    bottom: clamp(290px, 33vh, 330px);
+  }
 }
 
 @media (max-width: 900px) {

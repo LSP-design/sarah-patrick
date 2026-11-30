@@ -1739,6 +1739,8 @@ body.overlay-open { overflow: hidden; }
     max-width: 310px;
     margin: 0 auto;
     padding: 0;
+    color: #f7e0ab;
+    text-shadow: 0 1px 5px rgba(20, 24, 18, .92);
     font-size: 13px;
   }
 

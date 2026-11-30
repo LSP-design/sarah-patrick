@@ -916,6 +916,7 @@ body.story-open { overflow: hidden; }
 
 .hero-venue {
   opacity: 0;
+  display: none;
   background-image: url('assets/venue/lac-carling-officiel.jpg');
   background-position: center;
   animation: coupleFrame 16s cubic-bezier(.5,0,.5,1) infinite;
@@ -927,11 +928,16 @@ body.story-open { overflow: hidden; }
   /* sp-1-wide.jpg: sp-1.jpg with the canvas extended on each side (blurred fill)
      so the wide frame can be filled with "cover" at the same zoom level the
      client approved, without re-cropping down to just head/shoulders. */
-  background-image: url('assets/source-photos/sp-1-wide.jpg');
-  background-size: cover;
-  background-position: center top;
+  background-image: url('assets/source-photos/accueil-couple.png');
+  background-size: contain;
+  background-position: center;
+  background-color: #5d1021;
   background-repeat: no-repeat;
-  animation: venueFrame 16s cubic-bezier(.5,0,.5,1) infinite;
+  animation: none;
+}
+
+.hero-panel:hover .hero-couple {
+  transform: none;
 }
 
 .hero-floral {
@@ -1722,8 +1728,8 @@ body.overlay-open { overflow: hidden; }
   .hero-venue { background-position: center 48%; }
 
   .hero-couple {
-    background-size: auto 106%;
-    background-position: center 70%;
+    background-size: contain;
+    background-position: center;
   }
 
   .hero-invitation {

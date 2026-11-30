@@ -927,7 +927,7 @@ body.story-open { overflow: hidden; }
   /* sp-1-wide.jpg: sp-1.jpg with the canvas extended on each side (blurred fill)
      so the wide frame can be filled with "cover" at the same zoom level the
      client approved, without re-cropping down to just head/shoulders. */
-  background-image: url('assets/source-photos/accueil-couple.png');
+  background-image: url('assets/source-photos/accueil-couple.jpg');
   background-size: contain;
   background-position: center;
   background-color: #5d1021;

@@ -1647,7 +1647,6 @@ body.overlay-open { overflow: hidden; }
   background: transparent;
   box-shadow: none;
   font: italic 15px/1.45 'Playfair Display', serif;
-  text-shadow: 0 1px 0 rgba(251, 248, 241, .9);
 }
 
 .hero-bottom-bar {
@@ -1674,21 +1673,6 @@ body.overlay-open { overflow: hidden; }
   color: var(--action-gold);
   background: var(--action-green);
   border-color: var(--action-green);
-}
-
-@media (min-width: 901px) {
-  .hero-bottom-bar {
-    bottom: 22%;
-  }
-
-  .hero-image,
-  .hero-overlay {
-    bottom: 300px;
-  }
-
-  .hero-content {
-    bottom: clamp(290px, 30vh, 320px);
-  }
 }
 
 @media (max-width: 900px) {

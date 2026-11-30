@@ -903,7 +903,7 @@ body.story-open { overflow: hidden; }
 
 .hero-image,
 .hero-overlay {
-  inset: 34px 9% 112px;
+  inset: 34px 15% 112px;
   border-radius: 180px 180px 8px 8px;
 }
 
@@ -916,7 +916,6 @@ body.story-open { overflow: hidden; }
 
 .hero-venue {
   opacity: 0;
-  display: none;
   background-image: url('assets/venue/lac-carling-officiel.jpg');
   background-position: center;
   animation: coupleFrame 16s cubic-bezier(.5,0,.5,1) infinite;
@@ -933,11 +932,7 @@ body.story-open { overflow: hidden; }
   background-position: center;
   background-color: #5d1021;
   background-repeat: no-repeat;
-  animation: none;
-}
-
-.hero-panel:hover .hero-couple {
-  transform: none;
+  animation: venueFrame 16s cubic-bezier(.5,0,.5,1) infinite;
 }
 
 .hero-floral {
@@ -1636,7 +1631,7 @@ body.overlay-open { overflow: hidden; }
 /* Keep the complete invitation on the Lac Carling photograph. */
 .hero-image,
 .hero-overlay {
-  inset: 18px 4.5% 104px;
+  inset: 18px 15% 72px;
 }
 
 .hero-content {
@@ -1688,7 +1683,7 @@ body.overlay-open { overflow: hidden; }
 
   .hero-image,
   .hero-overlay {
-    inset: 18px 8% 94px;
+    inset: 18px 8% 70px;
   }
 
   .hero-content {
@@ -1708,7 +1703,7 @@ body.overlay-open { overflow: hidden; }
 
   .hero-image,
   .hero-overlay {
-    inset: 4px 1.5% 90px;
+    inset: 4px 1.5% 56px;
     border-radius: 76px 76px 6px 6px;
   }
 

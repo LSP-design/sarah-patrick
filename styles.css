@@ -1676,9 +1676,10 @@ body.overlay-open { overflow: hidden; }
 }
 
 @media (min-width: 901px) {
+  /* Leave enough beige space beneath the complete portrait for the invitation line. */
   .hero-image,
   .hero-overlay {
-    bottom: 145px;
+    bottom: 120px;
   }
 }
 

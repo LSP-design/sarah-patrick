@@ -930,7 +930,7 @@ body.story-open { overflow: hidden; }
   background-image: url('assets/source-photos/accueil-couple.jpg');
   background-size: contain;
   background-position: center;
-  background-color: #5d1021;
+  background-color: transparent;
   background-repeat: no-repeat;
   animation: venueFrame 16s cubic-bezier(.5,0,.5,1) infinite;
 }

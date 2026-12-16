@@ -1696,10 +1696,11 @@ body.menu-open { overflow: hidden; }
   padding-bottom: 7px;
   border-bottom: 1px solid #c4a36a;
 }
-.programme-overlay-kicker {
+#programmeOverlay .programme-overlay-kicker {
   display: block;
   text-align: center;
-  margin: clamp(60px, 8vw, 96px) 0 28px;
+  margin: clamp(60px, 8vw, 96px) auto 28px;
+  font-size: 13px;
 }
 #section-programme .section-kicker {
   margin-top: -14px;

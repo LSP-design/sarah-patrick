@@ -1441,6 +1441,10 @@ body.menu-open { overflow: hidden; }
   color: #51604d;
   font: italic clamp(20px, 2.2vw, 30px)/1.45 'Playfair Display', serif;
 }
+#programmeOverlay .section-kicker,
+#section-programme .section-kicker {
+  color: #42533F;
+}
 #programmeOverlay .section-kicker {
   display: inline-block;
   padding-bottom: 7px;

@@ -28,6 +28,7 @@ const onboardingStepsData = [
   { title: 'Bienvenue 👋', body: 'Cet aperçu affiche votre site en direct. Vous modifiez ici exactement ce que verront vos invités.' },
   { title: 'Modifier un texte', body: 'Survolez un texte dans l’aperçu : un contour doré apparaît. Cliquez dessus et écrivez directement. Pour un bouton, double-cliquez pour le modifier.' },
   { title: 'Changer une photo', body: 'Cliquez sur n’importe quelle photo entourée en doré pour choisir une nouvelle image depuis votre appareil.' },
+  { title: 'Mettre en forme une description', body: 'Dans les longs textes (descriptions, notes), sélectionnez des mots avec votre souris : une petite barre apparaît pour les mettre en gras, en italique, souligné, en couleur ou en liste à puces.' },
   { title: 'Publier vos changements', body: 'Chaque modification reste en brouillon : rien ne change pour vos invités tant que vous n’avez pas cliqué sur « Mettre en ligne », en haut de cette page.' }
 ];
 let onboardingIndex = 0;

@@ -145,7 +145,7 @@ function setupRichTextToolbar() {
   if (document.getElementById('richTextToolbar')) return document.getElementById('richTextToolbar');
   const toolbar = document.createElement('div');
   toolbar.id = 'richTextToolbar';
-  toolbar.style.cssText = 'position:fixed;z-index:9999;display:none;align-items:center;gap:2px;padding:4px;background:#202018;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.35);';
+  toolbar.style.cssText = 'position:fixed;z-index:9999;display:none;align-items:center;gap:2px;padding:4px;background:#202018;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.35);flex-wrap:wrap;max-width:min(320px,calc(100vw - 16px));';
   const btnStyle = 'width:30px;height:30px;border:0;border-radius:5px;background:transparent;color:#fff;cursor:pointer;font-size:14px;';
   const sep = () => { const s = document.createElement('span'); s.style.cssText = 'width:1px;height:20px;background:rgba(255,255,255,.2);margin:0 2px;'; return s; };
   toolbar.innerHTML = `
@@ -194,8 +194,12 @@ function setupRichTextToolbar() {
     activeElement = element;
     const rect = selection.getRangeAt(0).getBoundingClientRect();
     toolbar.style.display = 'flex';
-    toolbar.style.left = `${Math.max(8, rect.left + rect.width / 2 - 50)}px`;
-    toolbar.style.top = `${Math.max(8, rect.top - 42)}px`;
+    const toolbarWidth = toolbar.getBoundingClientRect().width || 300;
+    const toolbarHeight = toolbar.getBoundingClientRect().height || 40;
+    const maxLeft = Math.max(8, window.innerWidth - toolbarWidth - 8);
+    toolbar.style.left = `${Math.min(maxLeft, Math.max(8, rect.left + rect.width / 2 - toolbarWidth / 2))}px`;
+    const topAbove = rect.top - toolbarHeight - 10;
+    toolbar.style.top = `${topAbove >= 8 ? topAbove : rect.bottom + 10}px`;
   });
   return toolbar;
 }

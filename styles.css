@@ -2218,6 +2218,12 @@ body.overlay-open { overflow: hidden; }
   font: 400 15px/1.4 'Playfair Display', serif !important;
 }
 
+.programme-overlay-kicker {
+  display: block;
+  text-align: center;
+  margin: clamp(60px, 8vw, 96px) 0 28px;
+}
+
 #programmeOverlay .programme-layout {
   grid-template-columns: minmax(250px, 360px) minmax(0, 1fr);
   gap: clamp(42px, 6vw, 86px);

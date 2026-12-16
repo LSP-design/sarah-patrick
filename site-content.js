@@ -37,7 +37,6 @@
     'overlays.reservationTitle': ['#rsvpTitle'],
     'overlays.reservationStepOneTitle': ['#reservationStepOne'],
     'overlays.reservationStepTwoTitle': ['#reservationStepTwo'],
-    'overlays.programmeKicker': ['#programmeOverlay .section-kicker'],
     'overlays.programmeTitle': ['#programmeTitle'],
     'overlays.programmeIntro': ['.programme-intro'],
     'overlays.giftsKicker': ['#giftsOverlay .section-kicker'],
@@ -218,7 +217,7 @@ function enableVisualEditor(content) {
     'overlays.venuePracticalKicker': '#venueOverlay .menu-detail-card .section-kicker', 'overlays.venuePracticalTitle': '#venuePracticalTitle',
     'overlays.reservationKicker': '#rsvpOverlay .section-kicker', 'overlays.reservationTitle': '#rsvpTitle',
     'overlays.reservationStepOneTitle': '#reservationStepOne', 'overlays.reservationStepTwoTitle': '#reservationStepTwo',
-    'overlays.programmeKicker': '#programmeOverlay .section-kicker', 'overlays.programmeTitle': '#programmeTitle',
+    'overlays.programmeTitle': '#programmeTitle',
     'overlays.giftsKicker': '#giftsOverlay .section-kicker', 'overlays.giftsTitle': '#giftsTitle',
     'overlays.contactKicker': '#contactOverlay .section-kicker', 'overlays.contactTitle': '#contactTitle',
     'overlays.programmeIntro': '.programme-intro'

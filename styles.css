@@ -2419,7 +2419,8 @@ body.overlay-open { overflow: hidden; }
   .menu-detail-reading > h2,
   .venue-reading.menu-detail-reading h2,
   .rsvp-reading.menu-detail-reading h2,
-  .info-reading.menu-detail-reading h2 {
+  .info-reading.menu-detail-reading h2,
+  #programmeOverlay .programme-overlay-kicker {
     margin-bottom: 30px;
     font-size: clamp(48px, 15vw, 62px);
   }

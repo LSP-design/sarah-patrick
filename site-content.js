@@ -228,8 +228,11 @@ function enableVisualEditor(content) {
   document.querySelectorAll('#giftsOverlay .menu-detail-copy > p').forEach((_, index) => entries[`gifts.paragraphs.${index}`] = `#giftsOverlay .menu-detail-copy > p:nth-of-type(${index + 1})`);
   entries['gifts.paragraphs.3'] = '#giftsOverlay .menu-thank-you'; entries['contact.intro'] = '#contactOverlay .menu-detail-copy > p:first-child'; entries['contact.thanks'] = '#contactOverlay .menu-thank-you';
   document.querySelectorAll('.programme-timeline li').forEach((_, index) => { entries[`programme.items.${index}.time`] = `.programme-timeline li:nth-child(${index + 1}) time`; entries[`programme.items.${index}.title`] = `.programme-timeline li:nth-child(${index + 1}) h3`; entries[`programme.items.${index}.description`] = `.programme-timeline li:nth-child(${index + 1}) p`; });
+  document.querySelectorAll('.nav-link').forEach((_, index) => entries[`hero.navigation.${index}`] = `.nav-link:nth-of-type(${index + 1})`);
+  document.querySelectorAll('.site-footer .footer-link, .site-footer .footer-brand').forEach((_, index) => entries[`hero.footer.${index}`] = `.site-footer > *:nth-child(${index + 1})`);
+  entries['reservation.email'] = '#reservationStepTwo ~ .menu-email'; entries['gifts.email'] = '#giftsOverlay .menu-email'; entries['contact.email'] = '#contactOverlay .menu-email';
   Object.entries(entries).forEach(([key, selector]) => document.querySelectorAll(selector).forEach(element => {
-    const actionButton = element.matches('button');
+    const actionButton = element.matches('button, .nav-link, .footer-link, .footer-brand');
     const rich = !actionButton && isRichTextKey(key);
     element.contentEditable = actionButton ? 'false' : 'true'; element.dataset.editorKey = key; element.title = actionButton ? 'Cliquer pour ouvrir · double-cliquer pour modifier' : (rich ? `Modifier : ${key} · sélectionnez du texte pour le mettre en gras, italique ou ajouter un lien` : `Modifier : ${key}`);
     if (rich) {
@@ -257,9 +260,15 @@ function enableVisualEditor(content) {
         element.title = 'Modification en cours · appuyer ailleurs pour terminer';
       }, true);
       element.addEventListener('blur', () => { if (editing) { editing = false; element.contentEditable = 'false'; element.title = 'Cliquer pour ouvrir · double-cliquer pour modifier'; } });
+      if (element.matches('.nav-link')) {
+        // The side menu normally activates a link on pointerup (for fast touch response),
+        // which would navigate before our click/dblclick debounce gets a chance to run.
+        ['pointerdown', 'pointerup'].forEach(type => element.addEventListener(type, event => event.stopPropagation()));
+      }
     } else {
       // Keep the native focus behavior so text editing works on touch devices.
-      element.addEventListener('click', event => { event.stopPropagation(); });
+      // Links (e.g. mailto: addresses) still need their default action blocked, or clicking to edit would also open the mail app.
+      element.addEventListener('click', event => { if (element.tagName === 'A') event.preventDefault(); event.stopPropagation(); });
     }
   }));
   const photoEntries = { homeVenue: '.venue-exterior', homeStory: '.story-preview-photo', programme: '.home-programme-image', reservation: '.home-reservation-image', gifts: '.home-gift-image', contact: '.home-contact-image', storyTopLeft: '.story-photo-left img', storyTopRight: '.story-photo-right img', storyBottomLeft: '.story-photo-bottom-left img', storyBottomRight: '.story-photo-bottom-right img' };
@@ -267,7 +276,16 @@ function enableVisualEditor(content) {
     image.dataset.editorPhoto = key; image.title = 'Cliquer pour remplacer cette photo';
     image.addEventListener('click', event => { event.preventDefault(); event.stopPropagation(); if (frame) window.parent.postMessage({ type: 'site-photo-edit', key }, 'https://admin.patrick-sarah.com'); });
   }));
-  const linkEntries = { reservationForm: '.reservation-form-link', giftEmail: '#giftsOverlay .menu-email', contactEmail: '#contactOverlay .menu-email' };
+  const linkEntries = { reservationForm: '.reservation-form-link' };
   Object.entries(linkEntries).forEach(([key, selector]) => document.querySelectorAll(selector).forEach(link => { link.dataset.editorLink = key; link.title = 'Cliquer pour modifier ce lien'; link.addEventListener('click', event => { event.preventDefault(); event.stopPropagation(); const value = window.prompt('Nouvelle adresse du lien :', link.href); if (value) { link.href = value; window.parent.postMessage({ type: 'site-link-edit', key, value }, 'https://admin.patrick-sarah.com'); } }); }));
-  window.addEventListener('message', event => { if (event.origin !== 'https://admin.patrick-sarah.com' || event.data?.type !== 'site-photo-preview') return; const selector = photoEntries[event.data.key]; document.querySelectorAll(selector || '').forEach(image => { image.src = event.data.url; }); });
+  const backgroundPhotoEntries = { heroCouple: '.hero-couple' };
+  Object.entries(backgroundPhotoEntries).forEach(([key, selector]) => document.querySelectorAll(selector).forEach(element => {
+    element.dataset.editorPhoto = key; element.title = 'Cliquer pour remplacer cette photo';
+    element.addEventListener('click', event => { event.preventDefault(); event.stopPropagation(); if (frame) window.parent.postMessage({ type: 'site-photo-edit', key }, 'https://admin.patrick-sarah.com'); });
+  }));
+  window.addEventListener('message', event => {
+    if (event.origin !== 'https://admin.patrick-sarah.com' || event.data?.type !== 'site-photo-preview') return;
+    if (photoEntries[event.data.key]) document.querySelectorAll(photoEntries[event.data.key]).forEach(image => { image.src = event.data.url; });
+    if (backgroundPhotoEntries[event.data.key]) document.querySelectorAll(backgroundPhotoEntries[event.data.key]).forEach(el => { el.style.backgroundImage = `url('${event.data.url}')`; });
+  });
 }

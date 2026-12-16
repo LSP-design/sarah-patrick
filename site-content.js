@@ -171,8 +171,20 @@ function setupRichTextToolbar() {
   toolbar.appendChild(list);
   document.body.appendChild(toolbar);
   let activeElement = null;
+  let hideTimer = null;
+  const positionNear = rect => {
+    toolbar.style.display = 'flex';
+    const toolbarWidth = toolbar.getBoundingClientRect().width || 300;
+    const toolbarHeight = toolbar.getBoundingClientRect().height || 40;
+    const maxLeft = Math.max(8, window.innerWidth - toolbarWidth - 8);
+    toolbar.style.left = `${Math.min(maxLeft, Math.max(8, rect.left + rect.width / 2 - toolbarWidth / 2))}px`;
+    const topAbove = rect.top - toolbarHeight - 10;
+    const maxTop = Math.max(8, window.innerHeight - toolbarHeight - 8);
+    toolbar.style.top = `${Math.min(maxTop, topAbove >= 8 ? topAbove : rect.bottom + 10)}px`;
+  };
   toolbar.querySelectorAll('button').forEach(button => {
     button.addEventListener('mousedown', event => event.preventDefault());
+    button.addEventListener('touchstart', event => event.preventDefault(), { passive: false });
     button.addEventListener('click', () => {
       if (!activeElement) return;
       const cmd = button.dataset.cmd;
@@ -185,28 +197,33 @@ function setupRichTextToolbar() {
       activeElement.dispatchEvent(new Event('input', { bubbles: true }));
     });
   });
+  // Dragging a text selection is unreliable on mobile inside a nested iframe, so the toolbar
+  // also shows (positioned near the top of the field) as soon as a rich field gets focus --
+  // not only once a selection has actually been made.
+  toolbar.focusElement = element => {
+    window.clearTimeout(hideTimer);
+    activeElement = element;
+    positionNear(element.getBoundingClientRect());
+  };
+  toolbar.scheduleHide = () => {
+    hideTimer = window.setTimeout(() => { toolbar.style.display = 'none'; activeElement = null; }, 180);
+  };
   document.addEventListener('selectionchange', () => {
     const selection = window.getSelection();
-    if (!selection || selection.rangeCount === 0 || selection.isCollapsed) { toolbar.style.display = 'none'; activeElement = null; return; }
+    if (!selection || selection.rangeCount === 0 || selection.isCollapsed) return;
     const node = selection.anchorNode;
     const element = (node && (node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement))?.closest('[data-editor-rich="1"]');
-    if (!element) { toolbar.style.display = 'none'; activeElement = null; return; }
+    if (!element) return;
+    window.clearTimeout(hideTimer);
     activeElement = element;
-    const rect = selection.getRangeAt(0).getBoundingClientRect();
-    toolbar.style.display = 'flex';
-    const toolbarWidth = toolbar.getBoundingClientRect().width || 300;
-    const toolbarHeight = toolbar.getBoundingClientRect().height || 40;
-    const maxLeft = Math.max(8, window.innerWidth - toolbarWidth - 8);
-    toolbar.style.left = `${Math.min(maxLeft, Math.max(8, rect.left + rect.width / 2 - toolbarWidth / 2))}px`;
-    const topAbove = rect.top - toolbarHeight - 10;
-    toolbar.style.top = `${topAbove >= 8 ? topAbove : rect.bottom + 10}px`;
+    positionNear(selection.getRangeAt(0).getBoundingClientRect());
   });
   return toolbar;
 }
 
 function enableVisualEditor(content) {
   document.body.classList.add('visual-editor-mode');
-  setupRichTextToolbar();
+  const richToolbar = setupRichTextToolbar();
   const frame = window.parent !== window;
   const entries = {
     'hero.kicker': '.hero-kicker', 'hero.coupleNames': '.hero-title', 'hero.date': '.hero-date', 'hero.venue': '.hero-details span:first-child', 'hero.city': '.hero-details span:last-child', 'hero.invitation': '.hero-invitation', 'hero.reservationButton': '.hero-action',
@@ -247,7 +264,8 @@ function enableVisualEditor(content) {
       element.dataset.editorRich = '1';
       element.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); document.execCommand('insertLineBreak'); } });
       element.addEventListener('input', () => frame && window.parent.postMessage({ type: 'site-edit', key, value: element.innerHTML }, 'https://admin.patrick-sarah.com'));
-      element.addEventListener('blur', () => { const clean = sanitizeRichHtml(element.innerHTML); if (clean !== element.innerHTML) element.innerHTML = clean; frame && window.parent.postMessage({ type: 'site-edit', key, value: clean }, 'https://admin.patrick-sarah.com'); });
+      element.addEventListener('focus', () => richToolbar.focusElement(element));
+      element.addEventListener('blur', () => { richToolbar.scheduleHide(); const clean = sanitizeRichHtml(element.innerHTML); if (clean !== element.innerHTML) element.innerHTML = clean; frame && window.parent.postMessage({ type: 'site-edit', key, value: clean }, 'https://admin.patrick-sarah.com'); });
     } else {
       element.addEventListener('input', () => frame && window.parent.postMessage({ type: 'site-edit', key, value: element.textContent }, 'https://admin.patrick-sarah.com'));
     }

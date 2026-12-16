@@ -47,7 +47,8 @@
       </section>
 
       <section class="view active" id="visual-editor">
-        <div class="section-heading"><div><h2>Éditeur visuel</h2><p>Cliquez directement sur un texte, une photo ou un lien dans l’aperçu pour le modifier. Les changements restent en brouillon jusqu’à « Mettre en ligne ».</p></div><button class="button primary" id="publishVisual">Mettre en ligne</button></div>
+        <div class="section-heading"><div><h2>Éditeur visuel</h2><p>Cliquez directement sur un texte, une photo ou un lien dans l’aperçu pour le modifier. Les changements restent en brouillon jusqu’à « Mettre en ligne ».</p></div><div class="visual-editor-actions"><button class="button" type="button" id="replayTutorial">Revoir le tutoriel</button><button class="button primary" id="publishVisual">Mettre en ligne<span class="draft-count" id="draftCount" hidden>0</span></button></div></div>
+        <div class="visual-editor-legend"><span><i class="legend-dot legend-text"></i> Texte — cliquez pour écrire</span><span><i class="legend-dot legend-photo"></i> Photo — cliquez pour remplacer</span><span><i class="legend-dot legend-link"></i> Lien — cliquez pour changer l’adresse</span></div>
         <article class="card visual-editor-card"><iframe id="visualEditorFrame" title="Aperçu éditable du site public" src="https://patrick-sarah.com/?editor=1"></iframe></article>
       </section>
 
@@ -127,6 +128,16 @@
     </form>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="onboarding-overlay" id="onboardingOverlay" hidden>
+    <div class="onboarding-card">
+      <p class="onboarding-step-indicator" id="onboardingStepIndicator">1 / 4</p>
+      <div id="onboardingSteps"></div>
+      <div class="onboarding-actions">
+        <button type="button" class="text-button" id="onboardingSkip">Passer</button>
+        <button type="button" class="button primary" id="onboardingNext">Suivant</button>
+      </div>
+    </div>
+  </div>
   <script type="module" src="app.js"></script>
 </body>
 </html>

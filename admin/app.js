@@ -17,6 +17,38 @@ const visualDraft = {};
 const visualPhotoDraft = {};
 const visualLinkDraft = {};
 
+const ONBOARDING_KEY = 'spAdminOnboardingSeen_v1';
+const onboardingOverlay = document.getElementById('onboardingOverlay');
+const onboardingStepsEl = document.getElementById('onboardingSteps');
+const onboardingIndicator = document.getElementById('onboardingStepIndicator');
+const onboardingNext = document.getElementById('onboardingNext');
+const onboardingSkip = document.getElementById('onboardingSkip');
+const draftCountEl = document.getElementById('draftCount');
+const onboardingStepsData = [
+  { title: 'Bienvenue 👋', body: 'Cet aperçu affiche votre site en direct. Vous modifiez ici exactement ce que verront vos invités.' },
+  { title: 'Modifier un texte', body: 'Survolez un texte dans l’aperçu : un contour doré apparaît. Cliquez dessus et écrivez directement. Pour un bouton, double-cliquez pour le modifier.' },
+  { title: 'Changer une photo', body: 'Cliquez sur n’importe quelle photo entourée en doré pour choisir une nouvelle image depuis votre appareil.' },
+  { title: 'Publier vos changements', body: 'Chaque modification reste en brouillon : rien ne change pour vos invités tant que vous n’avez pas cliqué sur « Mettre en ligne », en haut de cette page.' }
+];
+let onboardingIndex = 0;
+function renderOnboardingStep() {
+  const step = onboardingStepsData[onboardingIndex];
+  onboardingStepsEl.innerHTML = `<div class="onboarding-step"><h3>${step.title}</h3><p>${step.body}</p></div><div class="onboarding-dots">${onboardingStepsData.map((_, i) => `<span class="${i === onboardingIndex ? 'active' : ''}"></span>`).join('')}</div>`;
+  onboardingIndicator.textContent = `${onboardingIndex + 1} / ${onboardingStepsData.length}`;
+  onboardingNext.textContent = onboardingIndex === onboardingStepsData.length - 1 ? 'Commencer' : 'Suivant';
+}
+function openOnboarding() { onboardingIndex = 0; renderOnboardingStep(); onboardingOverlay.hidden = false; }
+function closeOnboarding() { onboardingOverlay.hidden = true; try { window.localStorage.setItem(ONBOARDING_KEY, '1'); } catch (_) {} }
+onboardingNext.addEventListener('click', () => { if (onboardingIndex < onboardingStepsData.length - 1) { onboardingIndex += 1; renderOnboardingStep(); } else closeOnboarding(); });
+onboardingSkip.addEventListener('click', closeOnboarding);
+document.getElementById('replayTutorial').addEventListener('click', openOnboarding);
+function maybeOpenOnboarding() { let seen = true; try { seen = !!window.localStorage.getItem(ONBOARDING_KEY); } catch (_) {} if (!seen) openOnboarding(); }
+function updateDraftCount() {
+  const count = Object.keys(visualDraft).length + Object.keys(visualPhotoDraft).length + Object.keys(visualLinkDraft).length;
+  if (draftCountEl) { draftCountEl.hidden = count === 0; draftCountEl.textContent = String(count); }
+}
+window.addEventListener('beforeunload', event => { if (Object.keys(visualDraft).length + Object.keys(visualPhotoDraft).length + Object.keys(visualLinkDraft).length > 0) { event.preventDefault(); event.returnValue = ''; } });
+
 function showView(id) { views.forEach(view => view.classList.toggle('active', view.id === id)); navItems.forEach(item => item.classList.toggle('active', item.dataset.view === id)); pageTitle.textContent = titles[id]; document.querySelector('.sidebar').classList.remove('open'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
 function notify(message) { toast.textContent = message; toast.classList.add('show'); window.clearTimeout(notify.timer); notify.timer = window.setTimeout(() => toast.classList.remove('show'), 3600); }
 function setField(name, value) { const field = document.querySelector(`[name="${name}"]`); if (field && value != null) field.value = value; }
@@ -57,7 +89,7 @@ function setAdvancedValue(target, key, value) {
 }
 async function saveGitHubContent() {
   const response = await fetch('/api/github/content');
-  if (!response.ok) return notify('Connectez-vous avec le mot de passe administrateur avant de publier.');
+  if (!response.ok) { const result = await response.json().catch(() => ({})); return notify(result.error || 'Connectez-vous avec le mot de passe administrateur avant de publier.'); }
   const content = await response.json(); const form = new FormData(document.getElementById('siteForm'));
   const get = key => form.get(key) || '';
   content.home = { ...content.home, venueTitle: get('homeVenueTitle'), venueButton: get('homeVenueButton'), storyTitle: get('homeStoryTitle'), storyButton: get('homeStoryButton'), programmeTitle: get('homeProgrammeTitle'), programmeButton: get('homeProgrammeButton'), reservationTitle: get('homeReservationTitle'), giftTitle: get('homeGiftTitle'), contactTitle: get('homeContactTitle') };
@@ -73,21 +105,22 @@ document.querySelector('.menu-toggle').addEventListener('click', () => document.
 const visualPhotoPaths = { homeVenue: 'assets/venue/lac-carling-officiel.jpg', homeStory: 'assets/source-photos/story-close.jpg', programme: 'assets/menu/programme.png', reservation: 'assets/menu/reservation.png', gifts: 'assets/menu/cadeaux.png', contact: 'assets/menu/contact-floral.png', storyTopLeft: 'assets/source-photos/story-red.jpg', storyTopRight: 'assets/source-photos/story-close.jpg', storyBottomLeft: 'assets/source-photos/story-drive.jpg', storyBottomRight: 'assets/source-photos/story-left-final.jpg' };
 window.addEventListener('message', event => {
   if (event.origin !== 'https://patrick-sarah.com') return;
-  if (event.data?.type === 'site-edit') { visualDraft[event.data.key] = event.data.value; notify('Modification visuelle enregistrée dans l’aperçu.'); }
-  if (event.data?.type === 'site-link-edit') { visualLinkDraft[event.data.key] = event.data.value; notify('Lien modifié dans l’aperçu.'); }
+  if (event.data?.type === 'site-edit') { visualDraft[event.data.key] = event.data.value; updateDraftCount(); notify('Modification visuelle enregistrée dans l’aperçu.'); }
+  if (event.data?.type === 'site-link-edit') { visualLinkDraft[event.data.key] = event.data.value; updateDraftCount(); notify('Lien modifié dans l’aperçu.'); }
   if (event.data?.type === 'site-photo-edit') {
     const path = visualPhotoPaths[event.data.key]; if (!path) return;
     const picker = document.createElement('input'); picker.type = 'file'; picker.accept = 'image/*';
-    picker.onchange = () => { const file = picker.files?.[0]; if (!file || file.size > 10 * 1024 * 1024) return notify('Photo invalide ou trop volumineuse.'); const reader = new FileReader(); reader.onload = () => { visualPhotoDraft[event.data.key] = { path, name: file.name, content: String(reader.result).split(',')[1], preview: URL.createObjectURL(file) }; document.getElementById('visualEditorFrame').contentWindow.postMessage({ type: 'site-photo-preview', key: event.data.key, url: visualPhotoDraft[event.data.key].preview }, 'https://patrick-sarah.com'); notify('Photo ajoutée à l’aperçu. Cliquez sur Mettre en ligne.'); }; reader.readAsDataURL(file); };
+    picker.onchange = () => { const file = picker.files?.[0]; if (!file || file.size > 10 * 1024 * 1024) return notify('Photo invalide ou trop volumineuse.'); const reader = new FileReader(); reader.onload = () => { visualPhotoDraft[event.data.key] = { path, name: file.name, content: String(reader.result).split(',')[1], preview: URL.createObjectURL(file) }; updateDraftCount(); document.getElementById('visualEditorFrame').contentWindow.postMessage({ type: 'site-photo-preview', key: event.data.key, url: visualPhotoDraft[event.data.key].preview }, 'https://patrick-sarah.com'); notify('Photo ajoutée à l’aperçu. Cliquez sur Mettre en ligne.'); }; reader.readAsDataURL(file); };
     picker.click();
   }
 });
 document.getElementById('publishVisual').addEventListener('click', async () => {
-  const response = await fetch('/api/github/content'); if (!response.ok) return notify('Connectez-vous avec le mot de passe administrateur avant de publier.');
+  const response = await fetch('/api/github/content');
+  if (!response.ok) { const result = await response.json().catch(() => ({})); return notify(result.error || 'Connectez-vous avec le mot de passe administrateur avant de publier.'); }
   const content = await response.json(); Object.entries(visualDraft).forEach(([key, value]) => setAdvancedValue(content, key, value)); content.links = { ...content.links, ...visualLinkDraft };
-  for (const photo of Object.values(visualPhotoDraft)) { const upload = await fetch('/api/github/upload', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ path: photo.path, name: photo.name, content: photo.content }) }); if (!upload.ok) return notify('Une photo n’a pas pu être publiée.'); }
+  for (const photo of Object.values(visualPhotoDraft)) { const upload = await fetch('/api/github/upload', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ path: photo.path, name: photo.name, content: photo.content }) }); if (!upload.ok) { const result = await upload.json().catch(() => ({})); return notify(result.error || 'Une photo n’a pas pu être publiée.'); } }
   const update = await fetch('/api/github/content', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(content) });
-  const result = await update.json().catch(() => ({})); if (update.ok) { Object.keys(visualPhotoDraft).forEach(key => delete visualPhotoDraft[key]); Object.keys(visualDraft).forEach(key => delete visualDraft[key]); Object.keys(visualLinkDraft).forEach(key => delete visualLinkDraft[key]); } notify(update.ok ? 'Aperçu publié. Le site sera mis à jour automatiquement.' : (result.error || 'Publication impossible.'));
+  const result = await update.json().catch(() => ({})); if (update.ok) { Object.keys(visualPhotoDraft).forEach(key => delete visualPhotoDraft[key]); Object.keys(visualDraft).forEach(key => delete visualDraft[key]); Object.keys(visualLinkDraft).forEach(key => delete visualLinkDraft[key]); updateDraftCount(); } notify(update.ok ? 'Aperçu publié. Le site sera mis à jour automatiquement.' : (result.error || 'Publication impossible.'));
 });
 
 async function loadDashboard() {
@@ -109,7 +142,7 @@ async function saveSite() {
 }
 async function savePayments() {
   const current = await fetch('/api/github/content');
-  if (!current.ok) return notify('Connectez-vous avec le mot de passe administrateur avant de publier.');
+  if (!current.ok) { const result = await current.json().catch(() => ({})); return notify(result.error || 'Connectez-vous avec le mot de passe administrateur avant de publier.'); }
   const content = await current.json();
   const bookingUrl = document.getElementById('bookingUrl').value.trim();
   const giftUrl = document.getElementById('giftUrl').value.trim();
@@ -163,7 +196,7 @@ else {
   if (session) {
     const { error } = await supabase.rpc('claim_admin_access');
     const { data: role } = await supabase.from('admin_users').select('role').eq('user_id', session.user.id).maybeSingle();
-    if (!error && role) { document.body.classList.add('authenticated'); authGate.classList.add('hidden'); loadDashboard(); }
+    if (!error && role) { document.body.classList.add('authenticated'); authGate.classList.add('hidden'); loadDashboard(); maybeOpenOnboarding(); }
     else authStatus.textContent = 'Ce compte ne possède pas encore l’accès administrateur.';
   }
 }
@@ -175,4 +208,4 @@ authForm.addEventListener('submit', async event => {
   else authStatus.textContent = (await response.json().catch(() => ({}))).error || 'Connexion impossible.';
   authButton.disabled = false;
 });
-fetch('/api/auth/session').then(response => { if (response.ok) { document.body.classList.add('authenticated'); authGate.classList.add('hidden'); loadGitHubContent(); } }).catch(() => {});
+fetch('/api/auth/session').then(response => { if (response.ok) { document.body.classList.add('authenticated'); authGate.classList.add('hidden'); loadGitHubContent(); maybeOpenOnboarding(); } }).catch(() => {});

@@ -16,6 +16,10 @@ export default async function handler(req, res) {
   const current = await fetch(apiBase, { headers });
   const currentData = current.ok ? await current.json() : null;
   const update = await fetch(apiBase, { method: 'PUT', headers, body: JSON.stringify({ message: `Update photo ${name}`, content, branch: 'main', ...(currentData?.sha ? { sha: currentData.sha } : {}) }) });
-  if (!update.ok) return res.status(update.status).json({ error: 'GitHub n’a pas accepté la nouvelle photo.' });
+  if (!update.ok) {
+    const body = await update.text().catch(() => '');
+    console.error('[admin/api/github/upload] GitHub PUT failed', update.status, body);
+    return res.status(update.status).json({ error: `GitHub n’a pas accepté la nouvelle photo (code ${update.status}).` });
+  }
   res.status(200).json({ ok: true, message: 'Photo enregistrée. Le site sera mis à jour automatiquement.' });
 }

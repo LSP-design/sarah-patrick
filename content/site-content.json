@@ -48,6 +48,8 @@
         "contactButton": "Nous contacter"
     },
     "overlays": {
+        "storyKicker": "Notre histoire",
+        "storyTitle": "Deux cœurs fusionnés, un amour prédestiné.",
         "storyVerse": "Ésaïe 55:11",
         "venueKicker": "Lieu",
         "venueTitle": "Lac Carling",

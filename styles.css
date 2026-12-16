@@ -1691,19 +1691,14 @@ body.menu-open { overflow: hidden; }
   color: #51604d;
   font: italic clamp(20px, 2.2vw, 30px)/1.45 'Playfair Display', serif;
 }
-#programmeOverlay .section-kicker {
-  display: inline-block;
-  padding-bottom: 7px;
-  border-bottom: 1px solid #c4a36a;
-}
 #programmeOverlay {
   text-align: center;
 }
 #programmeOverlay .programme-overlay-kicker {
-  display: inline-block;
-  margin: clamp(60px, 8vw, 96px) auto 28px;
-  padding-bottom: 7px;
-  border-bottom: 1px solid #c4a36a;
+  margin: clamp(60px, 8vw, 96px) 0 clamp(30px, 5vw, 52px);
+  color: #202018;
+  font: 400 clamp(52px, 7vw, 88px)/.95 'Lobster', cursive;
+  text-align: center;
 }
 #section-programme .section-kicker {
   margin-top: -14px;

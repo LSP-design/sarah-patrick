@@ -16,14 +16,14 @@
     <aside class="sidebar">
       <a class="brand" href="#dashboard" aria-label="Accueil de l'administration"><span>Sarah <i>&amp;</i> Patrick</span><small>Administration</small></a>
       <nav aria-label="Navigation d'administration">
-        <button class="nav-item active" data-view="dashboard"><span>⌂</span> Tableau de bord</button>
-        <button class="nav-item" data-view="site"><span>✦</span> Contenu du site</button>
+        <button class="nav-item" data-view="dashboard"><span>⌂</span> Tableau de bord</button>
+        <button class="nav-item active" data-view="visual-editor"><span>✎</span> Éditeur visuel</button>
         <button class="nav-item" data-view="rsvps"><span>✓</span> Réservations <b>0</b></button>
         <button class="nav-item" data-view="payments"><span>◇</span> Paiements & dons</button>
         <button class="nav-item" data-view="photos"><span>▣</span> Photos</button>
         <button class="nav-item" data-view="settings"><span>⚙</span> Paramètres</button>
       </nav>
-      <div class="sidebar-bottom"><a href="https://sarah-patrick-snowy.vercel.app" target="_blank" rel="noopener">Voir le site public ↗</a><button type="button" id="signOut">Déconnexion</button></div>
+      <div class="sidebar-bottom"><a href="https://patrick-sarah.com" target="_blank" rel="noopener">Voir le site public ↗</a><button type="button" id="signOut">Déconnexion</button></div>
     </aside>
 
     <main class="main">
@@ -33,8 +33,8 @@
         <div class="account"><span class="avatar">SP</span><span>Administrateur</span></div>
       </header>
 
-      <section class="view active" id="dashboard">
-        <div class="intro"><div><h2>Tout est prêt pour votre célébration.</h2><p>Gérez les détails invités depuis un seul endroit.</p></div><a class="button primary" href="https://sarah-patrick-snowy.vercel.app" target="_blank" rel="noopener">Aperçu du site ↗</a></div>
+      <section class="view" id="dashboard">
+        <div class="intro"><div><h2>Tout est prêt pour votre célébration.</h2><p>Gérez les détails invités depuis un seul endroit.</p></div><a class="button primary" href="https://patrick-sarah.com" target="_blank" rel="noopener">Aperçu du site ↗</a></div>
         <div class="stats">
           <article><span class="stat-icon green">✓</span><p>Réponses reçues</p><strong>0</strong><small>Les réponses apparaîtront ici.</small></article>
           <article><span class="stat-icon gold">◉</span><p>Invités confirmés</p><strong>0</strong><small>Sur votre liste d’invités.</small></article>
@@ -46,8 +46,13 @@
         </div>
       </section>
 
+      <section class="view active" id="visual-editor">
+        <div class="section-heading"><div><h2>Éditeur visuel</h2><p>Cliquez directement sur un texte, une photo ou un lien dans l’aperçu pour le modifier. Les changements restent en brouillon jusqu’à « Mettre en ligne ».</p></div><button class="button primary" id="publishVisual">Mettre en ligne</button></div>
+        <article class="card visual-editor-card"><iframe id="visualEditorFrame" title="Aperçu éditable du site public" src="https://patrick-sarah.com/?editor=1"></iframe></article>
+      </section>
+
       <section class="view" id="site">
-        <div class="section-heading"><div><h2>Contenu du site</h2><p>Les modifications seront visibles sur le site public après publication.</p></div><button class="button primary" data-save="site">Enregistrer les changements</button></div>
+        <div class="section-heading"><div><h2>Contenu du site</h2><p>Les modifications seront visibles sur le site public après publication.</p></div><button class="button primary" data-save="github-content">Mettre en ligne</button></div>
         <form class="form-grid" id="siteForm">
           <article class="card form-card wide"><h3>Informations principales</h3><div class="field-grid"><label>Noms des mariés<input name="couple_names" value="Sarah & Patrick"></label><label>Date du mariage<input name="event_date" type="date" value="2027-04-24"></label><label>Lieu<input name="venue_name" value="Lac Carling"></label><label>Région<input name="venue_city" value="Québec"></label></div></article>
           <article class="card form-card wide"><h3>Accueil</h3><label>Message d’accueil<textarea name="hero_message" rows="3">Nous nous marions ! Nous avons hâte de célébrer cette journée avec vous.</textarea></label></article>
@@ -55,6 +60,17 @@
           <article class="card form-card"><h3>Programme</h3><label>Texte<textarea name="programme" rows="6" placeholder="Ajoutez l'horaire de la cérémonie et de la réception."></textarea></label></article>
           <article class="card form-card"><h3>Menu</h3><label>Texte<textarea name="menu" rows="6" placeholder="Ajoutez les informations sur le repas."></textarea></label></article>
           <article class="card form-card"><h3>Contact</h3><label>Adresse courriel de contact<input name="contact_email" type="email" placeholder="exemple@courriel.com"></label><label>Message aux invités<textarea name="contact_message" rows="3" placeholder="Pour toute question, contactez-nous."></textarea></label></article>
+          <article class="card form-card wide"><h3>Textes publiés sur le site</h3><p class="hint">Chaque champ ci-dessous correspond à un élément précis du site public.</p><div class="field-grid">
+            <label>Titre du lieu<input name="homeVenueTitle"></label><label>Bouton du lieu<input name="homeVenueButton"></label>
+            <label>Titre de notre histoire<input name="homeStoryTitle"></label><label>Bouton de notre histoire<input name="homeStoryButton"></label>
+            <label>Titre du programme<input name="homeProgrammeTitle"></label><label>Bouton du programme<input name="homeProgrammeButton"></label>
+            <label>Titre réservation<input name="homeReservationTitle"></label><label>Titre cadeaux<input name="homeGiftTitle"></label>
+            <label>Titre contact<input name="homeContactTitle"></label><label>Introduction programme<input name="programmeIntro"></label>
+            <label>Titre overlay lieu<input name="venueOverlayTitle"></label><label>Titre overlay réservation<input name="reservationOverlayTitle"></label>
+            <label>Titre overlay programme<input name="programmeOverlayTitle"></label><label>Titre overlay cadeaux<input name="giftsOverlayTitle"></label>
+          </div></article>
+          <article class="card form-card wide"><h3>Textes détaillés</h3><p class="hint">Ces champs sont générés à partir du contenu actuellement publié.</p><div id="advancedContentFields" class="advanced-content-fields"></div></article>
+          <article class="card form-card wide"><h3>Couleurs du site</h3><div class="field-grid"><label>Fond<input name="themePaper" type="color" value="#e9e1d1"></label><label>Vert principal<input name="themeGreen" type="color" value="#42533f"></label><label>Or accent<input name="themeGold" type="color" value="#c9a84c"></label></div></article>
         </form>
       </section>
 
@@ -66,14 +82,24 @@
       <section class="view" id="payments">
         <div class="section-heading"><div><h2>Paiements &amp; contributions</h2><p>Ajoutez vos liens sécurisés; aucune donnée bancaire n’est stockée ici.</p></div><button class="button primary" data-save="payments">Enregistrer</button></div>
         <div class="form-grid">
-          <article class="card form-card"><h3>Réservation</h3><label>Libellé<input id="bookingLabel" value="Réserver votre place"></label><label>Lien de paiement ou formulaire<input id="bookingUrl" type="url" placeholder="https://"></label><p class="hint">Les invités seront redirigés vers ce lien.</p></article>
+          <article class="card form-card"><h3>Réservation</h3><label>Libellé<input id="bookingLabel" value="Réserver votre place"></label><label>Lien du formulaire<input id="bookingUrl" type="url" placeholder="https://"></label><label>Lien de paiement par carte<input id="cardPaymentUrl" type="url" placeholder="https://"></label><p class="hint">Les liens seront publiés directement sur la page de réservation.</p></article>
           <article class="card form-card"><h3>Contribution aux mariés</h3><label>Libellé<input id="giftLabel" value="Contribuer"></label><label>Lien sécurisé<input id="giftUrl" type="url" placeholder="https://"></label><p class="hint">Utilisez un lien fourni par votre service de paiement.</p></article>
         </div>
       </section>
 
       <section class="view" id="photos">
         <div class="section-heading"><div><h2>Photos</h2><p>Vos photos actuelles sont prêtes à être affichées dans la galerie.</p></div><button class="button primary" id="uploadPhotos">Ajouter des photos</button></div>
-        <div class="photo-admin-grid"><img src="https://sarah-patrick-snowy.vercel.app/assets/source-photos/sp-1.jpg" alt="Sarah et Patrick"><img src="https://sarah-patrick-snowy.vercel.app/assets/source-photos/sp-12.jpg" alt="Sarah et Patrick"><img src="https://sarah-patrick-snowy.vercel.app/assets/source-photos/sp-2.jpg" alt="Sarah et Patrick"></div>
+        <div class="photo-admin-grid">
+          <div class="photo-admin-item"><img src="https://patrick-sarah.com/assets/source-photos/story-red.jpg" alt="Portrait rouge de Sarah et Patrick"><label class="photo-replace">Remplacer<input type="file" accept="image/*" data-replace="assets/source-photos/story-red.jpg"></label></div>
+          <div class="photo-admin-item"><img src="https://patrick-sarah.com/assets/source-photos/story-close.jpg" alt="Portrait assis de Sarah et Patrick"><label class="photo-replace">Remplacer<input type="file" accept="image/*" data-replace="assets/source-photos/story-close.jpg"></label></div>
+          <div class="photo-admin-item"><img src="https://patrick-sarah.com/assets/source-photos/story-drive.jpg" alt="Sarah et Patrick devant un mur de briques"><label class="photo-replace">Remplacer<input type="file" accept="image/*" data-replace="assets/source-photos/story-drive.jpg"></label></div>
+          <div class="photo-admin-item"><img src="https://patrick-sarah.com/assets/source-photos/story-left-final.jpg" alt="Portrait officiel de Sarah et Patrick"><label class="photo-replace">Remplacer<input type="file" accept="image/*" data-replace="assets/source-photos/story-left-final.jpg"></label></div>
+          <div class="photo-admin-item"><img src="https://patrick-sarah.com/assets/venue/lac-carling-officiel.jpg" alt="Lac Carling"><label class="photo-replace">Remplacer<input type="file" accept="image/*" data-replace="assets/venue/lac-carling-officiel.jpg"></label></div>
+          <div class="photo-admin-item"><img src="https://patrick-sarah.com/assets/venue/manoir-ceremony-garden.webp" alt="Jardin de cérémonie"><label class="photo-replace">Remplacer<input type="file" accept="image/*" data-replace="assets/venue/manoir-ceremony-garden.webp"></label></div>
+          <div class="photo-admin-item"><img src="https://patrick-sarah.com/assets/menu/programme.png" alt="Programme du mariage"><label class="photo-replace">Remplacer<input type="file" accept="image/*" data-replace="assets/menu/programme.png"></label></div>
+          <div class="photo-admin-item"><img src="https://patrick-sarah.com/assets/menu/reservation.png" alt="Réservation"><label class="photo-replace">Remplacer<input type="file" accept="image/*" data-replace="assets/menu/reservation.png"></label></div>
+          <div class="photo-admin-item"><img src="https://patrick-sarah.com/assets/menu/cadeaux.png" alt="Cadeaux"><label class="photo-replace">Remplacer<input type="file" accept="image/*" data-replace="assets/menu/cadeaux.png"></label></div>
+        </div>
       </section>
 
       <section class="view" id="settings">
@@ -81,6 +107,8 @@
         <div class="form-grid">
           <article class="card form-card"><h3>Sous-domaine</h3><label>Adresse prévue<input value="admin.sarah-patrick.com" readonly></label><p class="hint">Le domaine sera activé dès que le domaine principal sera connecté à Vercel.</p></article>
           <article class="card form-card"><h3>Administrateurs</h3><p class="hint">Les comptes invités pourront modifier le contenu, consulter les réservations et gérer les liens.</p><button class="button" id="inviteAdmin">Inviter un administrateur</button></article>
+          <article class="card form-card"><h3>Historique du site</h3><p class="hint">Chaque publication est conservée dans GitHub et peut être restaurée.</p><button class="button" id="restoreVersion">Restaurer une version</button></article>
+          <article class="card form-card"><h3>Mot de passe</h3><label>Nouveau mot de passe<input id="newAdminPassword" type="password" minlength="10" placeholder="10 caractères minimum"></label><button class="button" id="changePassword">Changer le mot de passe</button></article>
         </div>
       </section>
     </main>
@@ -91,8 +119,9 @@
       <p class="eyebrow">Espace privé</p>
       <h2>Bienvenue dans<br>votre célébration.</h2>
       <p id="authCopy">La connexion sécurisée est en cours de préparation.</p>
-      <label>Adresse courriel<input id="authEmail" type="email" autocomplete="email" placeholder="vous@exemple.com" required></label>
-      <button class="button primary" id="authButton" type="submit" disabled>Recevoir le lien de connexion</button>
+      <label>Identifiant<input id="authUser" type="text" autocomplete="username" value="admin" required></label>
+      <label>Mot de passe<input id="authPassword" type="password" autocomplete="current-password" required></label>
+      <button class="button primary" id="authButton" type="submit">Se connecter</button>
       <p class="auth-status" id="authStatus" role="status" aria-live="polite"></p>
       <p class="auth-event">Sarah &amp; Patrick · 24 avril 2027<br>Lac Carling, Québec</p>
     </form>

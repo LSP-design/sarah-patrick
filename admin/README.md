@@ -1,5 +1,5 @@
 # Administration Sarah & Patrick
 
-Interface séparée à publier sur `admin.<domaine>`. Elle est prête pour être reliée à Supabase : authentification des administrateurs, contenu du site, réservations, liens de paiement, photos et statistiques.
+Interface d’administration privée publiée sur `admin.patrick-sarah.com` et reliée au projet Supabase du site : authentification par lien courriel, contenu, réservations, paiements et accès administrateurs.
 
-Les formulaires restent volontairement non persistants tant que la base Supabase et les comptes administrateurs ne sont pas activés.
+Le compte propriétaire autorisé est `saintpierrelouvensky@gmail.com`. Les éditeurs supplémentaires peuvent être invités depuis la section Paramètres après connexion.

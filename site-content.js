@@ -1,0 +1,176 @@
+/* Step 1: the public site reads editable copy from one GitHub-backed file. */
+(async function loadSiteContent() {
+  const selectors = {
+    'hero.kicker': ['.hero-kicker'],
+    'hero.coupleNames': ['.hero-title'],
+    'hero.date': ['.hero-date', '.footer-link:nth-of-type(1)'],
+    'hero.venue': ['.hero-details span:first-child', '.footer-link:nth-of-type(2)', '#page-schedule .section-title'],
+    'hero.city': ['.hero-details span:last-child'],
+    'hero.invitation': ['.hero-invitation'],
+    'hero.reservationButton': ['.hero-action', '#section-reserve .btn-primary'],
+    'home.venueKicker': ['#section-schedule .section-kicker'],
+    'home.venueTitle': ['#section-schedule .section-title'],
+    'home.venueButton': ['#section-schedule .btn-outline'],
+    'home.storyKicker': ['#section-story .section-kicker'],
+    'home.storyTitle': ['#section-story .section-title'],
+    'home.storyButton': ['#section-story .story-discover'],
+    'home.programmeKicker': ['#section-programme .section-kicker'],
+    'home.programmeTitle': ['#section-programme .section-title'],
+    'home.programmeButton': ['#section-programme .btn-outline'],
+    'home.reservationKicker': ['#section-reserve .section-kicker'],
+    'home.reservationTitle': ['#section-reserve .section-title'],
+    'home.reservationButton': ['#section-reserve .btn-primary'],
+    'home.giftKicker': ['#section-gifts .section-kicker'],
+    'home.giftTitle': ['#section-gifts .section-title'],
+    'home.giftButton': ['#section-gifts .btn-outline'],
+    'home.contactKicker': ['#section-contact .section-kicker'],
+    'home.contactTitle': ['#section-contact .section-title'],
+    'home.contactButton': ['#section-contact .btn-outline'],
+    'overlays.storyVerse': ['.story-verse'],
+    'overlays.venueKicker': ['#venueOverlay .section-kicker'],
+    'overlays.venueTitle': ['#venueOverlayTitle'],
+    'overlays.venuePracticalKicker': ['#venueOverlay .menu-detail-card .section-kicker'],
+    'overlays.venuePracticalTitle': ['#venuePracticalTitle'],
+    'overlays.reservationKicker': ['#rsvpOverlay .section-kicker'],
+    'overlays.reservationTitle': ['#rsvpTitle'],
+    'overlays.reservationStepOneTitle': ['#reservationStepOne'],
+    'overlays.reservationStepTwoTitle': ['#reservationStepTwo'],
+    'overlays.programmeKicker': ['#programmeOverlay .section-kicker'],
+    'overlays.programmeTitle': ['#programmeTitle'],
+    'overlays.programmeIntro': ['.programme-intro'],
+    'overlays.giftsKicker': ['#giftsOverlay .section-kicker'],
+    'overlays.giftsTitle': ['#giftsTitle'],
+    'overlays.contactKicker': ['#contactOverlay .section-kicker'],
+    'overlays.contactTitle': ['#contactTitle']
+  };
+  try {
+    const response = await fetch('/content/site-content.json', { cache: 'no-store' });
+    if (!response.ok) return;
+    const content = await response.json();
+    const imageSelectors = {
+      homeVenue: ['.venue-exterior', '#venueOverlay .menu-detail-image img'],
+      homeStory: ['.story-preview-photo'],
+      programme: ['.home-programme-image', '.programme-cover'],
+      reservation: ['.home-reservation-image', '#rsvpOverlay .menu-detail-image img'],
+      gifts: ['.home-gift-image', '#giftsOverlay .menu-detail-image img'],
+      contact: ['.home-contact-image', '#contactOverlay .menu-detail-image img'],
+      storyTopLeft: ['.story-photo-left img'],
+      storyTopRight: ['.story-photo-right img'],
+      storyBottomLeft: ['.story-photo-bottom-left img'],
+      storyBottomRight: ['.story-photo-bottom-right img']
+    };
+    Object.entries(imageSelectors).forEach(([key, targets]) => targets.forEach(selector => document.querySelectorAll(selector).forEach(image => { if (content.images?.[key]) image.src = content.images[key]; })));
+    if (content.hero?.images?.venue) document.documentElement.style.setProperty('--hero-venue-image', `url('${content.hero.images.venue}')`);
+    if (content.hero?.images?.couple) document.documentElement.style.setProperty('--hero-couple-image', `url('${content.hero.images.couple}')`);
+    if (content.theme) Object.entries(content.theme).forEach(([key, value]) => document.documentElement.style.setProperty(`--site-${key}`, value));
+    if (content.links) { const linkMap = { reservationForm: '.reservation-form-link', giftEmail: '#giftsOverlay .menu-email', contactEmail: '#contactOverlay .menu-email' }; Object.entries(linkMap).forEach(([key, selector]) => document.querySelectorAll(selector).forEach(link => { if (content.links[key]) link.href = content.links[key]; })); }
+    for (const [path, targets] of Object.entries(selectors)) {
+      const value = path.split('.').reduce((node, key) => node?.[key], content);
+      if (typeof value !== 'string') continue;
+      targets.forEach(selector => document.querySelectorAll(selector).forEach(element => { element.textContent = value; }));
+    }
+    const programmeItems = content.programme?.items || [];
+    programmeItems.forEach((item, index) => {
+      const row = document.querySelectorAll('.programme-timeline li')[index];
+      if (!row) return;
+      const time = row.querySelector('time');
+      const title = row.querySelector('h3');
+      const description = row.querySelector('p');
+      if (time) time.textContent = item.time;
+      if (title) title.textContent = item.title;
+      if (description) description.textContent = item.description;
+    });
+    const setMany = (selectors, values, html = false) => {
+      const elements = document.querySelectorAll(selectors);
+      values.forEach((value, index) => { if (elements[index]) elements[index][html ? 'innerHTML' : 'textContent'] = value; });
+    };
+    setMany('#notre-histoire > p:not(.section-kicker):not(.story-lead):not(.story-verse):not(.story-rule)', content.story?.paragraphs || [], true);
+    setMany('#venueOverlay .venue-introduction > p', content.venue?.paragraphs || [], true);
+    setMany('#venueOverlay .menu-detail-list dd', content.venue?.details || []);
+    if (content.venue?.note) document.querySelector('#venueOverlay .menu-detail-note').innerHTML = content.venue.note;
+    if (content.reservation?.description) document.querySelector('#rsvpDescription').innerHTML = content.reservation.description;
+    if (content.reservation?.price) document.querySelector('#rsvpOverlay .rsvp-price').innerHTML = content.reservation.price;
+    if (content.reservation?.deadline) document.querySelector('#rsvpOverlay .menu-detail-copy > p:nth-child(3)').innerHTML = content.reservation.deadline;
+    if (content.reservation?.stepOneCopy) document.querySelector('#reservationStepOne + p')?.replaceChildren(document.createTextNode(content.reservation.stepOneCopy));
+    if (content.reservation?.stepTwoCopy) { const step = document.querySelector('#reservationStepTwo + p'); if (step) step.textContent = content.reservation.stepTwoCopy.replace(/&nbsp;/g, '\u00a0'); }
+    if (content.reservation?.paymentOr) document.querySelector('.payment-or').innerHTML = content.reservation.paymentOr;
+    if (content.reservation?.cardPaymentUrl) { const cardLink = document.querySelector('.payment-or .detail-link-placeholder, .payment-or a'); if (cardLink) { const link = document.createElement('a'); link.href = content.reservation.cardPaymentUrl; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = 'ICI'; cardLink.replaceWith(link); } }
+    if (content.reservation?.email) { const link = document.querySelector('#reservationStepTwo ~ .menu-email'); if (link) { link.textContent = content.reservation.email; link.href = `mailto:${content.reservation.email}`; } }
+    setMany('#giftsOverlay .menu-detail-copy > p', content.gifts?.paragraphs?.slice(0, 3) || [], true);
+    const giftThanks = document.querySelector('#giftsOverlay .menu-thank-you'); if (giftThanks && content.gifts?.paragraphs?.[3]) giftThanks.innerHTML = content.gifts.paragraphs[3];
+    if (content.gifts?.email) { const link = document.querySelector('#giftsOverlay .menu-email'); if (link) { link.textContent = content.gifts.email; link.href = `mailto:${content.gifts.email}`; } }
+    if (content.contact?.intro) document.querySelector('#contactOverlay .menu-detail-copy > p:first-child').innerHTML = content.contact.intro;
+    if (content.contact?.email) { const link = document.querySelector('#contactOverlay .menu-email'); if (link) { link.innerHTML = content.contact.email; link.href = `mailto:${content.contact.email.replace('&amp;', '&')}`; } }
+    if (content.contact?.thanks) document.querySelector('#contactOverlay .menu-thank-you').innerHTML = content.contact.thanks;
+    setMany('.nav-link', content.hero?.navigation || []);
+    setMany('.site-footer .footer-link, .site-footer .footer-brand', content.hero?.footer || []);
+    if (new URLSearchParams(location.search).get('editor') === '1') enableVisualEditor(content);
+  } catch (_) {
+    // The hard-coded HTML remains the safe fallback if the content file is unavailable.
+  }
+})();
+
+function enableVisualEditor(content) {
+  document.body.classList.add('visual-editor-mode');
+  const frame = window.parent !== window;
+  const entries = {
+    'hero.kicker': '.hero-kicker', 'hero.coupleNames': '.hero-title', 'hero.date': '.hero-date', 'hero.venue': '.hero-details span:first-child', 'hero.city': '.hero-details span:last-child', 'hero.invitation': '.hero-invitation', 'hero.reservationButton': '.hero-action',
+    'home.venueKicker': '#section-schedule .section-kicker', 'home.venueTitle': '#section-schedule .section-title', 'home.venueButton': '#section-schedule .btn-outline',
+    'home.storyKicker': '#section-story .section-kicker', 'home.storyTitle': '#section-story .section-title', 'home.storyButton': '#section-story .story-discover',
+    'home.programmeKicker': '#section-programme .section-kicker', 'home.programmeTitle': '#section-programme .section-title', 'home.programmeButton': '#section-programme .btn-outline',
+    'home.reservationKicker': '#section-reserve .section-kicker', 'home.reservationTitle': '#section-reserve .section-title', 'home.reservationButton': '#section-reserve .btn-primary',
+    'home.giftKicker': '#section-gifts .section-kicker', 'home.giftTitle': '#section-gifts .section-title', 'home.giftButton': '#section-gifts .btn-outline',
+    'home.contactKicker': '#section-contact .section-kicker', 'home.contactTitle': '#section-contact .section-title', 'home.contactButton': '#section-contact .btn-outline',
+    'overlays.storyVerse': '.story-verse', 'overlays.venueKicker': '#venueOverlay .section-kicker', 'overlays.venueTitle': '#venueOverlayTitle',
+    'overlays.venuePracticalKicker': '#venueOverlay .menu-detail-card .section-kicker', 'overlays.venuePracticalTitle': '#venuePracticalTitle',
+    'overlays.reservationKicker': '#rsvpOverlay .section-kicker', 'overlays.reservationTitle': '#rsvpTitle',
+    'overlays.reservationStepOneTitle': '#reservationStepOne', 'overlays.reservationStepTwoTitle': '#reservationStepTwo',
+    'overlays.programmeKicker': '#programmeOverlay .section-kicker', 'overlays.programmeTitle': '#programmeTitle',
+    'overlays.giftsKicker': '#giftsOverlay .section-kicker', 'overlays.giftsTitle': '#giftsTitle',
+    'overlays.contactKicker': '#contactOverlay .section-kicker', 'overlays.contactTitle': '#contactTitle',
+    'overlays.programmeIntro': '.programme-intro'
+  };
+  document.querySelectorAll('#notre-histoire > p:not(.section-kicker):not(.story-lead):not(.story-verse):not(.story-rule)').forEach((element, index) => entries[`story.paragraphs.${index}`] = `#notre-histoire > p:not(.section-kicker):not(.story-lead):not(.story-verse):not(.story-rule):nth-of-type(${index + 4})`);
+  document.querySelectorAll('#venueOverlay .venue-introduction > p').forEach((_, index) => entries[`venue.paragraphs.${index}`] = `#venueOverlay .venue-introduction > p:nth-of-type(${index + 1})`);
+  document.querySelectorAll('#venueOverlay .menu-detail-list dd').forEach((_, index) => entries[`venue.details.${index}`] = `#venueOverlay .menu-detail-list dd:nth-of-type(${index + 1})`);
+  entries['venue.note'] = '#venueOverlay .menu-detail-note';
+  entries['reservation.description'] = '#rsvpDescription'; entries['reservation.price'] = '#rsvpOverlay .rsvp-price'; entries['reservation.deadline'] = '#rsvpOverlay .menu-detail-copy > p:nth-child(3)';
+  entries['reservation.stepOneCopy'] = '#reservationStepOne + p'; entries['reservation.stepTwoCopy'] = '#reservationStepTwo + p'; entries['reservation.paymentOr'] = '.payment-or';
+  document.querySelectorAll('#giftsOverlay .menu-detail-copy > p').forEach((_, index) => entries[`gifts.paragraphs.${index}`] = `#giftsOverlay .menu-detail-copy > p:nth-of-type(${index + 1})`);
+  entries['gifts.paragraphs.3'] = '#giftsOverlay .menu-thank-you'; entries['contact.intro'] = '#contactOverlay .menu-detail-copy > p:first-child'; entries['contact.thanks'] = '#contactOverlay .menu-thank-you';
+  document.querySelectorAll('.programme-timeline li').forEach((_, index) => { entries[`programme.items.${index}.time`] = `.programme-timeline li:nth-child(${index + 1}) time`; entries[`programme.items.${index}.title`] = `.programme-timeline li:nth-child(${index + 1}) h3`; entries[`programme.items.${index}.description`] = `.programme-timeline li:nth-child(${index + 1}) p`; });
+  Object.entries(entries).forEach(([key, selector]) => document.querySelectorAll(selector).forEach(element => {
+    const actionButton = element.matches('button');
+    element.contentEditable = actionButton ? 'false' : 'true'; element.dataset.editorKey = key; element.title = actionButton ? 'Cliquer pour ouvrir · double-cliquer pour modifier' : `Modifier : ${key}`;
+    element.addEventListener('input', () => frame && window.parent.postMessage({ type: 'site-edit', key, value: element.textContent }, 'https://admin.patrick-sarah.com'));
+    if (actionButton) {
+      let clickTimer = null;
+      let editing = false;
+      element.addEventListener('click', event => {
+        if (element.dataset.editorPass === '1') return;
+        if (editing) { event.stopPropagation(); return; }
+        event.preventDefault(); event.stopImmediatePropagation();
+        window.clearTimeout(clickTimer);
+        clickTimer = window.setTimeout(() => { element.dataset.editorPass = '1'; element.click(); delete element.dataset.editorPass; }, 280);
+      }, true);
+      element.addEventListener('dblclick', event => {
+        event.preventDefault(); event.stopImmediatePropagation(); window.clearTimeout(clickTimer);
+        editing = true; element.contentEditable = 'true'; element.focus();
+        const selection = window.getSelection(); const range = document.createRange(); range.selectNodeContents(element); selection.removeAllRanges(); selection.addRange(range);
+        element.title = 'Modification en cours · appuyer ailleurs pour terminer';
+      }, true);
+      element.addEventListener('blur', () => { if (editing) { editing = false; element.contentEditable = 'false'; element.title = 'Cliquer pour ouvrir · double-cliquer pour modifier'; } });
+    } else {
+      // Keep the native focus behavior so text editing works on touch devices.
+      element.addEventListener('click', event => { event.stopPropagation(); });
+    }
+  }));
+  const photoEntries = { homeVenue: '.venue-exterior', homeStory: '.story-preview-photo', programme: '.home-programme-image', reservation: '.home-reservation-image', gifts: '.home-gift-image', contact: '.home-contact-image', storyTopLeft: '.story-photo-left img', storyTopRight: '.story-photo-right img', storyBottomLeft: '.story-photo-bottom-left img', storyBottomRight: '.story-photo-bottom-right img' };
+  Object.entries(photoEntries).forEach(([key, selector]) => document.querySelectorAll(selector).forEach(image => {
+    image.dataset.editorPhoto = key; image.title = 'Cliquer pour remplacer cette photo';
+    image.addEventListener('click', event => { event.preventDefault(); event.stopPropagation(); if (frame) window.parent.postMessage({ type: 'site-photo-edit', key }, 'https://admin.patrick-sarah.com'); });
+  }));
+  const linkEntries = { reservationForm: '.reservation-form-link', giftEmail: '#giftsOverlay .menu-email', contactEmail: '#contactOverlay .menu-email' };
+  Object.entries(linkEntries).forEach(([key, selector]) => document.querySelectorAll(selector).forEach(link => { link.dataset.editorLink = key; link.title = 'Cliquer pour modifier ce lien'; link.addEventListener('click', event => { event.preventDefault(); event.stopPropagation(); const value = window.prompt('Nouvelle adresse du lien :', link.href); if (value) { link.href = value; window.parent.postMessage({ type: 'site-link-edit', key, value }, 'https://admin.patrick-sarah.com'); } }); }));
+  window.addEventListener('message', event => { if (event.origin !== 'https://admin.patrick-sarah.com' || event.data?.type !== 'site-photo-preview') return; const selector = photoEntries[event.data.key]; document.querySelectorAll(selector || '').forEach(image => { image.src = event.data.url; }); });
+}

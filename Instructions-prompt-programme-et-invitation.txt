@@ -1,0 +1,50 @@
+PROMPT DE PRODUCTION — SARAH & PATRICK
+
+Fichier source à joindre : invitation-sarah-patrick (1).pdf
+Site concerné : https://patrick-sarah.com
+
+OBJECTIF
+À partir du PDF d’invitation joint, créer deux versions cohérentes qui réutilisent la photo originale du couple et respectent l’identité visuelle crème, or et vert du mariage.
+
+LIVRABLE 1 — IMAGE « PROGRAMME DE LA JOURNÉE »
+
+Créer une nouvelle image verticale destinée à remplacer l’image actuellement affichée dans la section « Programme » du site.
+
+- Reprendre la photo du couple et les éléments floraux/cadre du PDF source.
+- Concevoir une mise en page lisible intitulée « PROGRAMME » ou « Programme de la journée ».
+- Afficher « Mariage de Sarah & Patrick » et la date « 24 avril 2027 ».
+- Inclure l’horaire officiel ci-dessous, sans inventer ni omettre d’information :
+  15 h 00 – 15 h 30 — Accueil des invités
+  15 h 30 – 17 h 00 — Cérémonie de mariage
+  17 h 00 – 18 h 15 — Photos & cocktails
+  18 h 30 — Entrée des mariés et début de la réception
+  21 h 45 — Fin du souper et première danse des mariés
+  22 h – 23 h 35 — Animation musicale
+  23 h 45 — Fin de la réception
+- Préserver un contraste élevé et une taille de texte lisible sur téléphone.
+- Exporter en PNG haute résolution.
+- Remplacer l’image actuelle du programme dans toutes les occurrences pertinentes : aperçu d’accueil et visuel du panneau Programme. Garder le texte et les autres images du site inchangés.
+
+LIVRABLE 2 — INVITATION PDF AVEC QR CODE
+
+Créer une copie PDF de l’invitation source, sans modifier son contenu ni sa composition, sauf les ajouts demandés :
+
+- Ajouter un code QR fonctionnel en bas à gauche, sous l’adresse du site.
+- Le QR code doit ouvrir exactement : https://patrick-sarah.com
+- Rendre l’adresse imprimée du site cliquable dans le PDF vers cette même adresse.
+- Garder la photo et le graphisme original du PDF.
+- Vérifier que le QR code peut être scanné à l’écran et après impression.
+- Exporter sous un nouveau nom, par exemple : invitation-sarah-patrick-qr.pdf. Ne pas écraser le PDF source.
+
+CONTRÔLES AVANT LIVRAISON
+
+- Vérifier l’image Programme sur ordinateur et téléphone, avec tous les textes lisibles et sans découpe.
+- Vérifier que la nouvelle image remplace bien l’ancienne dans la section Programme du site.
+- Scanner le QR code et confirmer qu’il ouvre le site public.
+- Cliquer sur l’adresse dans le PDF et confirmer qu’elle ouvre le site public.
+- Fournir le PNG final et le PDF final en fichiers téléchargeables.
+- Si la publication du site est autorisée dans le projet, déployer les changements et confirmer l’adresse publique. Sinon, fournir les fichiers et les étapes de publication sans prétendre que le site a été modifié.
+
+IMPORTANT
+
+Le PDF fourni est l’invitation source. Utiliser sa photo et son graphisme pour produire les deux versions. Ne pas prétendre que les modifications du site ou les fichiers finaux existent tant qu’ils n’ont pas été effectivement produits et vérifiés.

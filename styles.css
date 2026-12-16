@@ -505,12 +505,15 @@ html, body {
   z-index: 998;
   opacity: 0;
   visibility: hidden;
-  transition: all 0.3s ease;
+  pointer-events: none;
+  transition: none;
 }
 
 .nav-overlay.active {
   opacity: 1;
   visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
 }
 
 .side-nav {
@@ -522,7 +525,7 @@ html, body {
   background: #fff;
   z-index: 999;
   padding: 80px 40px 40px;
-  transition: left 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: none;
   box-shadow: 4px 0 20px rgba(0, 0, 0, 0.15);
 }
 
@@ -561,6 +564,9 @@ html, body {
   text-decoration: none;
   border-bottom: 1px solid rgba(0,0,0,0.06);
   transition: color 0.3s ease, padding-left 0.3s ease;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .nav-link:hover {
@@ -738,8 +744,88 @@ html, body {
   }
 }
 
+/* Keep the lower desktop photos below the story copy instead of covering it. */
+@media (min-width: 901px) {
+  .story-overlay-inner { min-height: 1280px; }
+  .story-reading { position: relative; z-index: 2; }
+  .story-photo-bottom-left,
+  .story-photo-bottom-right { top: auto; bottom: 0; z-index: 1; }
+}
+
+@media (min-width: 901px) {
+  .story-overlay-inner { min-height: 1040px; }
+  .story-reading { width: min(820px, 58%); }
+  .story-reading .story-rule { margin-top: 25px; }
+  .story-photo-left { left: 4%; width: 15%; }
+  .story-photo-right { right: 4%; width: 15%; }
+  .story-photo-bottom-left { top: 720px; left: 27%; width: 15%; bottom: auto; }
+  .story-photo-bottom-right { top: 720px; right: 27%; width: 15%; bottom: auto; }
+  .story-reading .story-rule { margin-top: 25px; }
+}
+
+/* Tighten the desktop composition so the photos frame the copy naturally. */
+@media (min-width: 901px) {
+  .story-overlay-inner { min-height: 1040px; }
+  .story-reading { width: min(820px, 58%); }
+  .story-reading .story-rule { margin-top: 25px; }
+  .story-photo-left { left: 4%; width: 17%; }
+  .story-photo-right { right: 4%; width: 15%; }
+  .story-photo-bottom-left { top: 1060px; left: 27%; width: 15%; bottom: auto; }
+  .story-photo-bottom-right { top: 1060px; right: 27%; width: 15%; bottom: auto; }
+}
+
+/* Final desktop placement from the client's reference image. */
+@media (min-width: 901px) {
+  .story-overlay { padding: 20px 10px 48px; }
+  .story-overlay-inner { position: relative; display: block; width: 100%; min-height: 980px; }
+  .story-reading { width: min(760px, 62%); margin: 0 auto; padding: 0; text-align: center; }
+  .story-reading .story-rule { margin-top: 270px; }
+  .story-portrait-wrap { position: absolute; z-index: 1; width: auto; margin: 0; }
+  .story-photo-left { top: 0; left: 0; width: 18%; }
+  .story-photo-right { top: 20px; right: 0; width: 16%; }
+  .story-photo-bottom-left { top: 55%; left: 27.3%; width: 16%; }
+  .story-photo-bottom-right { top: 55%; right: 27%; width: 16%; }
+  .story-photo-left img,
+  .story-photo-right img,
+  .story-photo-bottom-left img,
+  .story-photo-bottom-right img { width: 100%; height: auto; max-height: none; object-fit: contain; }
+}
+
+@media (min-width: 901px) {
+  .story-overlay-inner { min-height: 1280px; }
+  .story-reading { position: relative; z-index: 2; }
+  .story-photo-bottom-left,
+  .story-photo-bottom-right { top: auto; bottom: 0; z-index: 1; }
+}
+
+/* Mobile keeps the exact same reading order as the desktop reference. */
+@media (max-width: 900px) {
+  .story-overlay-inner { display: grid; }
+  .story-photo-left { grid-column: 1; grid-row: 1; }
+  .story-photo-right { grid-column: 2; grid-row: 1; }
+  .story-reading { grid-column: 1 / -1; grid-row: 2; }
+  .story-photo-bottom-left { grid-column: 1; grid-row: 3; }
+  .story-photo-bottom-right { grid-column: 2; grid-row: 3; }
+}
+
 body.modal-open {
   overflow: hidden;
+}
+
+/* Refine the hero frame: the portrait stays complete without the oversized oval surround. */
+@media (min-width: 901px) {
+  .hero-image,
+  .hero-overlay {
+    inset: 24px 22% 40px;
+    border-radius: 28px;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero-image,
+  .hero-overlay {
+    border-radius: 28px;
+  }
 }
 
 @media (max-width: 600px) {
@@ -846,27 +932,122 @@ body.modal-open {
   overflow-y: auto;
   padding: clamp(24px, 5vw, 74px);
   background: #F1EBDD;
+  background-image: none;
   opacity: 0;
   visibility: hidden;
-  transition: opacity .35s ease, visibility .35s ease;
+  pointer-events: none;
+  transition: none;
 }
 
-.story-overlay.active { opacity: 1; visibility: visible; }
+.story-overlay.active { opacity: 1; visibility: visible; pointer-events: auto; transition-delay: 0s; }
 .story-overlay-inner { display: grid; grid-template-columns: minmax(280px, .8fr) minmax(0, 1.35fr); gap: clamp(34px, 7vw, 110px); width: min(100%, 1280px); min-height: 100%; margin: 0 auto; align-items: center; }
 .story-portrait-wrap { position: relative; align-self: center; }
-.story-portrait-wrap::before { content: ''; position: absolute; inset: -18px 16px 18px -18px; border: 1px solid #C4A36A; }
-.story-portrait-wrap img { position: relative; display: block; width: 100%; height: auto; max-height: 74vh; object-fit: contain; object-position: center; box-shadow: 0 22px 55px rgba(43, 43, 30, .16); }
+.story-portrait-wrap::before { display: none; }
+.story-portrait-wrap img { position: relative; display: block; width: 100%; height: auto; max-height: 74vh; object-fit: contain; object-position: center; box-shadow: none; }
 .story-reading { max-width: 670px; padding: 16px 0 30px; color: #31362d; }
 .story-reading h2 { margin: 4px 0 18px; color: #202018; font: 400 clamp(48px, 6vw, 84px)/.95 'Lobster', cursive; }
 .story-reading p { max-width: 660px; margin: 0 0 21px; font-size: 17px; line-height: 1.9; }
 .story-reading .story-lead { color: #961616; font: italic clamp(20px, 2.2vw, 30px)/1.45 'Playfair Display', serif; }
 .story-placeholder { color: #6d695e; }
 .story-rule { width: 78px; height: 1px; margin: 25px 0 28px; background: #C4A36A; }
+.story-reading .story-rule { margin-top: 25px !important; }
 .story-close { position: fixed; z-index: 2; top: clamp(17px, 3vw, 38px); right: clamp(20px, 4vw, 58px); display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border: 1px solid #42533F; border-radius: 50%; color: #42533F; background: rgba(251, 248, 241, .88); font: 400 42px/1 'Inter', sans-serif; cursor: pointer; transition: background .22s ease, color .22s ease, transform .22s ease; }
 .story-close:hover { color: #D8B86F; background: #42533F; transform: rotate(90deg); }
 body.story-open { overflow: hidden; }
 .story-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2.5vw, 30px); width: min(100%, 1100px); margin: 42px auto 0; padding-bottom: 24px; }
 .story-gallery img { display: block; width: 100%; height: auto; object-fit: contain; box-shadow: 0 18px 42px rgba(43, 43, 30, .12); }
+
+/* Story layout from the client's reference: photos frame the copy without covering it. */
+@media (min-width: 761px) {
+  .story-overlay-inner {
+    grid-template-columns: minmax(220px, .72fr) minmax(420px, 1.4fr) minmax(220px, .72fr);
+    gap: clamp(24px, 3.5vw, 58px);
+    align-items: start;
+    min-height: 0;
+    width: min(100%, 1380px);
+  }
+
+  .story-portrait-wrap {
+    width: 100%;
+    align-self: start;
+  }
+
+  .story-photo-left img {
+    max-height: 66vh;
+  }
+
+  .story-photo-right {
+    margin-top: 38px;
+  }
+
+  .story-photo-right img {
+    max-height: 54vh;
+  }
+
+  .story-reading {
+    max-width: none;
+    padding: 18px 0 30px;
+    text-align: center;
+  }
+
+  .story-reading p {
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .story-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-content: center;
+    width: min(100%, 900px);
+    margin-top: 28px;
+    gap: clamp(18px, 2.5vw, 30px);
+    align-items: start;
+  }
+
+  .story-gallery img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .story-photo-right {
+    width: min(88%, 360px);
+    margin: 0 auto 30px;
+  }
+}
+
+/* Desktop composition follows the client's manually placed reference. */
+@media (min-width: 901px) {
+  .story-overlay { padding: 20px 10px 48px; }
+  .story-overlay-inner {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-height: 980px;
+  }
+  .story-reading {
+    width: min(760px, 62%);
+    margin: 0 auto;
+    padding: 0;
+    text-align: center;
+  }
+  .story-reading .story-rule { margin-top: 270px; }
+  .story-portrait-wrap { position: absolute; z-index: 1; width: auto; margin: 0; }
+  .story-photo-left { top: 0; left: 0; width: 18%; }
+  .story-photo-right { top: 20px; right: 0; width: 16%; }
+  .story-photo-bottom-left { top: 55%; left: 27.3%; width: 16%; }
+  .story-photo-bottom-right { top: 55%; right: 27%; width: 16%; }
+  .story-photo-left img,
+  .story-photo-right img,
+  .story-photo-bottom-left img,
+  .story-photo-bottom-right img {
+    width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+  }
+}
 
 /* Shared action language: almond surface, green border, gold on green hover. */
 .btn-dark, .btn-outline, .hero-welcome, .btn-modal-submit {
@@ -916,7 +1097,7 @@ body.story-open { overflow: hidden; }
 
 .hero-venue {
   opacity: 0;
-  background-image: url('assets/venue/lac-carling-officiel.jpg');
+  background-image: var(--hero-venue-image, url('assets/venue/lac-carling-officiel.jpg'));
   background-position: center;
   animation: coupleFrame 16s cubic-bezier(.5,0,.5,1) infinite;
 }
@@ -927,7 +1108,7 @@ body.story-open { overflow: hidden; }
   /* sp-1-wide.jpg: sp-1.jpg with the canvas extended on each side (blurred fill)
      so the wide frame can be filled with "cover" at the same zoom level the
      client approved, without re-cropping down to just head/shoulders. */
-  background-image: url('assets/source-photos/accueil-couple.jpg');
+  background-image: var(--hero-couple-image, url('assets/source-photos/story-seated.jpg'));
   background-size: contain;
   background-position: center;
   background-color: transparent;
@@ -1188,6 +1369,72 @@ body.story-open { overflow: hidden; }
   .story-gallery { grid-template-columns: 1fr; margin-top: 20px; }
 }
 
+/* Four-photo story frame: the portraits remain clear and never cover the copy. */
+@media (min-width: 761px) {
+  .story-overlay-inner {
+    grid-template-columns: minmax(300px, 1fr) minmax(520px, 1.5fr) minmax(300px, 1fr);
+    grid-template-areas:
+      "top-left reading top-right"
+      "bottom-left reading bottom-right";
+    grid-template-rows: auto auto;
+    align-items: start;
+    justify-content: center;
+  }
+  .story-photo-left { grid-area: top-left; }
+  .story-photo-right { grid-area: top-right; margin-top: 0; }
+  .story-photo-bottom-left { grid-area: bottom-left; margin-top: 28px; }
+  .story-photo-bottom-right { grid-area: bottom-right; margin-top: 28px; }
+  .story-photo-left,
+  .story-photo-right,
+  .story-photo-bottom-left,
+  .story-photo-bottom-right { width: 100%; }
+  .story-photo-left img,
+  .story-photo-right img,
+  .story-photo-bottom-left img,
+  .story-photo-bottom-right img {
+    width: 100%;
+    height: 520px;
+    max-height: none;
+    object-fit: contain;
+    object-position: center top;
+  }
+  .story-reading { grid-area: reading; grid-row: 1 / span 2; }
+}
+
+@media (max-width: 760px) {
+  .story-overlay-inner {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 16px;
+    width: 100%;
+    min-height: 0;
+    align-items: start;
+  }
+  .story-portrait-wrap {
+    width: 100%;
+    margin: 0;
+  }
+  .story-portrait-wrap::before { inset: -7px 6px 7px -7px; }
+  .story-portrait-wrap img {
+    width: 100%;
+    max-height: none;
+    aspect-ratio: auto;
+    object-fit: contain;
+    object-position: center top;
+  }
+  .story-photo-left { grid-column: 1; grid-row: 1; }
+  .story-photo-right { grid-column: 2; grid-row: 1; }
+  /* On phones the reading stays between the two photo rows, matching desktop. */
+  .story-photo-bottom-left { grid-column: 1; grid-row: 3; }
+  .story-photo-bottom-right { grid-column: 2; grid-row: 3; }
+  .story-reading {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    margin: 8px auto 0;
+  }
+}
+
 /* The two hero actions now share one aligned invitation bar. */
 .hero-bottom-bar {
   justify-content: center;
@@ -1237,10 +1484,11 @@ body.story-open { overflow: hidden; }
   background: #F1EBDD;
   opacity: 0;
   visibility: hidden;
-  transition: opacity .35s ease, visibility .35s ease;
+  pointer-events: none;
+  transition: none;
 }
 
-.venue-overlay.active { opacity: 1; visibility: visible; }
+.venue-overlay.active { opacity: 1; visibility: visible; pointer-events: auto; transition-delay: 0s; }
 .venue-overlay-inner { display: grid; grid-template-columns: minmax(280px, .8fr) minmax(0, 1.35fr); gap: clamp(34px, 7vw, 110px); width: min(100%, 1280px); min-height: 100%; margin: 0 auto; align-items: center; }
 .venue-portrait-wrap { position: relative; align-self: center; }
 .venue-portrait-wrap::before { content: ''; position: absolute; inset: -18px 16px 18px -18px; border: 1px solid #C4A36A; }
@@ -1268,10 +1516,11 @@ body.venue-open { overflow: hidden; }
   background: #F1EBDD;
   opacity: 0;
   visibility: hidden;
-  transition: opacity .35s ease, visibility .35s ease;
+  pointer-events: none;
+  transition: none;
 }
 
-.rsvp-overlay.active { opacity: 1; visibility: visible; }
+.rsvp-overlay.active { opacity: 1; visibility: visible; pointer-events: auto; transition-delay: 0s; }
 .rsvp-overlay-inner {
   display: grid;
   grid-template-columns: minmax(280px, .8fr) minmax(0, 1.35fr);
@@ -1408,9 +1657,10 @@ body.menu-open { overflow: hidden; }
   background: #f1ebdd;
   opacity: 0;
   visibility: hidden;
-  transition: opacity .35s ease, visibility .35s ease;
+  pointer-events: none;
+  transition: none;
 }
-.info-overlay.active { opacity: 1; visibility: visible; }
+.info-overlay.active { opacity: 1; visibility: visible; pointer-events: auto; transition-delay: 0s; }
 .info-overlay-inner {
   display: grid;
   grid-template-columns: minmax(280px, .8fr) minmax(0, 1.35fr);
@@ -1445,6 +1695,11 @@ body.menu-open { overflow: hidden; }
   display: inline-block;
   padding-bottom: 7px;
   border-bottom: 1px solid #c4a36a;
+}
+.programme-overlay-kicker {
+  display: block;
+  text-align: center;
+  margin: clamp(60px, 8vw, 96px) 0 28px;
 }
 #section-programme .section-kicker {
   margin-top: -14px;
@@ -1679,10 +1934,15 @@ body.overlay-open { overflow: hidden; }
 }
 
 @media (min-width: 901px) {
-  /* Leave enough beige space beneath the complete portrait for the invitation line. */
+  /* Restore the larger hero image presentation. */
   .hero-image,
   .hero-overlay {
-    bottom: 120px;
+    bottom: 40px;
+  }
+
+  .hero-invitation {
+    color: #f7e0ab;
+    text-shadow: 0 1px 5px rgba(20, 24, 18, .92);
   }
 }
 
@@ -1759,6 +2019,13 @@ body.overlay-open { overflow: hidden; }
   .hero-panel { height: 500px; min-height: 500px; }
   .hero-content { bottom: 102px; }
   .hero-invitation { margin: 9px auto 8px; padding-block: 4px; }
+}
+
+@media (max-width: 600px) {
+  .hero-image,
+  .hero-overlay {
+    border-radius: 28px;
+  }
 }
 
 /* Client-approved button language: venue-card green, white serif text, gold hover. */
@@ -2069,9 +2336,9 @@ body.overlay-open { overflow: hidden; }
 }
 
 .reservation-step .menu-email {
-  font-size: clamp(15px, 1.4vw, 19px);
-  white-space: nowrap;
-  overflow-wrap: normal;
+  font: 700 clamp(16px, 3.7vw, 19px)/1.5 Arial, sans-serif;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .reservation-form-link {
@@ -2216,12 +2483,6 @@ body.overlay-open { overflow: hidden; }
   margin-top: -12px !important;
   color: #961616;
   font: 400 15px/1.4 'Playfair Display', serif !important;
-}
-
-.programme-overlay-kicker {
-  display: block;
-  text-align: center;
-  margin: clamp(60px, 8vw, 96px) 0 28px;
 }
 
 #programmeOverlay .programme-layout {
@@ -2409,3 +2670,44 @@ body.overlay-open { overflow: hidden; }
   }
 }
 
+/* Final desktop placement from the client's reference image (last override). */
+@media (min-width: 901px) {
+  .story-overlay { padding: 20px 10px 48px; }
+  .story-overlay-inner { position: relative; display: block; width: 100%; min-height: 980px; }
+  .story-reading { width: min(760px, 62%); margin: 0 auto; padding: 0; text-align: center; }
+  .story-reading .story-rule { margin-top: 270px; }
+  .story-portrait-wrap { position: absolute; z-index: 1; width: auto; margin: 0; }
+  .story-photo-left { top: 0; left: 0; width: 18%; }
+  .story-photo-right { top: 20px; right: 0; width: 16%; }
+  .story-photo-bottom-left { top: 55%; left: 27.3%; width: 16%; }
+  .story-photo-bottom-right { top: 55%; right: 27%; width: 16%; }
+  .story-photo-left img,
+  .story-photo-right img,
+  .story-photo-bottom-left img,
+  .story-photo-bottom-right img { width: 100%; height: auto; max-height: none; object-fit: contain; }
+}
+
+@media (min-width: 901px) {
+  .story-overlay-inner { min-height: 1280px; }
+  .story-reading { position: relative; z-index: 2; }
+  .story-photo-bottom-left,
+  .story-photo-bottom-right { top: auto; bottom: 0; z-index: 1; }
+}
+
+@media (min-width: 901px) {
+  .story-overlay-inner { min-height: 1040px; }
+  .story-reading { width: min(820px, 58%); }
+  .story-photo-left { left: 4%; width: 17%; }
+  .story-photo-right { right: 4%; width: 17%; }
+  .story-photo-bottom-left { top: 720px; left: 27%; width: 17%; bottom: auto; }
+  .story-photo-bottom-right { top: 720px; right: 27%; width: 17%; bottom: auto; }
+}
+
+/* Visual editor affordances stay quiet until an element is hovered or focused. */
+body.visual-editor-mode [data-editor-key]{outline:0;outline-offset:3px;cursor:text;background:transparent;transition:outline .15s ease,background .15s ease}
+body.visual-editor-mode [data-editor-key]:hover,body.visual-editor-mode [data-editor-key]:focus{outline:2px solid rgba(196,163,106,.8);background:rgba(255,251,238,.55)}
+body.visual-editor-mode [data-editor-photo]{outline:0;outline-offset:5px;cursor:pointer;transition:outline .15s ease,filter .15s ease}
+body.visual-editor-mode [data-editor-photo]:hover{outline:3px solid rgba(196,163,106,.9);filter:brightness(1.04)}
+body.visual-editor-mode [data-editor-link]{outline:0;outline-offset:4px;cursor:pointer}
+body.visual-editor-mode [data-editor-link]:hover{outline:2px solid rgba(49,70,53,.75)}
+body{background-color:var(--site-paper,#e9e1d1)}.btn-primary,.btn-dark{background-color:var(--site-green,#42533f);border-color:var(--site-green,#42533f)}.section-kicker,.hero-date{color:var(--site-gold,#c9a84c)}

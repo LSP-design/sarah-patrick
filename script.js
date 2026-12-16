@@ -78,9 +78,7 @@ function openOverlay(id) {
   target.scrollTop = 0;
   document.body.classList.add('overlay-open');
   clearTimeout(focusTimer);
-  focusTimer = setTimeout(() => {
-    target.querySelector('.story-close, .venue-close, .rsvp-close, .overlay-close')?.focus();
-  }, reducedMotion.matches ? 0 : 220);
+  target.querySelector('.story-close, .venue-close, .rsvp-close, .overlay-close')?.focus({ preventScroll: true });
 }
 
 function closeOverlay(restoreFocus = true) {
@@ -138,6 +136,31 @@ function handleScrollAnimations() {
 
 menuButton.addEventListener('click', openMenu);
 navOverlay.addEventListener('click', () => closeMenu());
+function activateMenuLink(link, event) {
+  if (!link) return;
+  event.preventDefault();
+  event.stopPropagation();
+  link.dataset.skipClick = String(Date.now());
+  switch (link.dataset.action) {
+    case 'home': returnHome(); break;
+    case 'story': openStory(); break;
+    case 'venue': openVenue(); break;
+    case 'programme': openInfo('programmeOverlay'); break;
+    case 'reservation': openRSVP(); break;
+    case 'gifts': openInfo('giftsOverlay'); break;
+    case 'contact': openInfo('contactOverlay'); break;
+  }
+}
+sideNav.addEventListener('pointerup', event => {
+  const link = event.target.closest('.nav-link');
+  if (link) activateMenuLink(link, event);
+});
+sideNav.addEventListener('click', event => {
+  const link = event.target.closest('.nav-link');
+  if (!link) return;
+  if (Date.now() - Number(link.dataset.skipClick || 0) < 800) return;
+  activateMenuLink(link, event);
+});
 overlays.forEach(overlay => overlay.addEventListener('click', event => {
   if (event.target === overlay) closeOverlay();
 }));

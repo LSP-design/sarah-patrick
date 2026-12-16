@@ -123,7 +123,7 @@
         <div class="section story-section home-info-section" id="section-story">
           <p class="section-kicker">Notre histoire</p>
           <p class="section-title">Deux cœurs fusionnés, un amour prédestiné.</p>
-          <img class="section-photo home-section-image story-preview-photo" src="assets/source-photos/sp-12.jpg" alt="Sarah et Patrick souriants ensemble" loading="lazy">
+          <img class="section-photo home-section-image story-preview-photo" src="assets/source-photos/story-close.jpg" alt="Sarah et Patrick dans un moment complice" loading="lazy">
           <button class="btn-outline story-discover" type="button" onclick="openStory()">Découvrir notre histoire</button>
         </div>
 
@@ -207,20 +207,20 @@
   <div class="nav-overlay" id="navOverlay" onclick="closeMenu()"></div>
   <nav class="side-nav" id="sideNav" aria-label="Navigation principale" inert>
     <button class="nav-close" onclick="closeMenu()" aria-label="Fermer le menu">&times;</button>
-    <a href="#accueil" class="nav-link" onclick="returnHome(); return false;">Accueil</a>
-    <a href="#notre-histoire" class="nav-link" onclick="openStory(); return false;">Notre histoire</a>
-    <a href="#lieu" class="nav-link" onclick="openVenue(); return false;">Lieu</a>
-    <a href="#programme" class="nav-link" onclick="openInfo('programmeOverlay'); return false;">Programme</a>
-    <a href="#reservation" class="nav-link" onclick="openRSVP(); return false;">Réservez</a>
-    <a href="#cadeau" class="nav-link" onclick="openInfo('giftsOverlay'); return false;">Cadeaux</a>
-    <a href="#contact" class="nav-link" onclick="openInfo('contactOverlay'); return false;">Contact</a>
+    <a href="#accueil" class="nav-link" data-action="home">Accueil</a>
+    <a href="#notre-histoire" class="nav-link" data-action="story">Notre histoire</a>
+    <a href="#lieu" class="nav-link" data-action="venue">Lieu</a>
+    <a href="#programme" class="nav-link" data-action="programme">Programme</a>
+    <a href="#reservation" class="nav-link" data-action="reservation">Réservez</a>
+    <a href="#cadeau" class="nav-link" data-action="gifts">Cadeaux</a>
+    <a href="#contact" class="nav-link" data-action="contact">Contact</a>
   </nav>
 
   <!-- Full-screen story page. -->
   <section class="story-overlay page-overlay" id="storyOverlay" role="dialog" aria-modal="true" aria-labelledby="storyOverlayTitle" inert>
     <button class="story-close" type="button" onclick="closeStory()" aria-label="Fermer Notre histoire">&times;</button>
     <div class="story-overlay-inner">
-      <div class="story-portrait-wrap"><img src="assets/source-photos/sp-1.jpg" alt="Sarah et Patrick"></div>
+      <div class="story-portrait-wrap story-photo-left"><img src="assets/source-photos/story-red.jpg" alt="Sarah et Patrick dans leur portrait officiel"></div>
       <article class="story-reading" id="notre-histoire">
         <p class="section-kicker">Notre histoire</p>
         <p class="story-lead" id="storyOverlayTitle">Deux cœurs fusionnés, un amour prédestiné.</p>
@@ -230,10 +230,9 @@
         <p>Effectivement, durant nos échanges, une douce amitié axée sur des valeurs semblables s’est rapidement développée entre nous pour ensuite révéler des aspirations, des objectifs communs ainsi que complémentaires, comme une flamme et son bois nourricier.</p>
         <p>Comme un rayon de soleil traverse le ciel pour éclairer la corolle des fleurs, à travers notre foi et notre connexion, nous avons été illuminés sur l’intersection de nos vies qui est le reflet d’un amour prédestiné et d’un chapitre divinement écrit. Main dans la main, nous avons choisi de prolonger cette rédaction en fusionnant nos cœurs et nos habiletés pour réaliser notre destinée.</p>
       </article>
-    </div>
-    <div class="story-gallery" aria-label="Photos de Sarah et Patrick">
-      <img src="assets/source-photos/sp-12.jpg" alt="Sarah et Patrick ensemble lors d’un événement" loading="lazy">
-      <img src="assets/source-photos/sp-2.jpg" alt="Un autre souvenir de Sarah et Patrick" loading="lazy">
+      <div class="story-portrait-wrap story-photo-right"><img src="assets/source-photos/story-close.jpg" alt="Sarah et Patrick dans un portrait rapproché"></div>
+      <div class="story-portrait-wrap story-photo-bottom-left"><img src="assets/source-photos/story-drive.jpg" alt="Sarah et Patrick devant un mur de briques"></div>
+      <div class="story-portrait-wrap story-photo-bottom-right"><img src="assets/source-photos/story-left-final.jpg" alt="Sarah et Patrick dans leur portrait officiel"></div>
     </div>
   </section>
 
@@ -280,7 +279,7 @@
         <div class="menu-detail-copy">
           <p id="rsvpDescription">Pour célébrer leur union, <strong>Sarah et Patrick</strong> vous accueilleront lors d’une réception festive et chaleureuse, où les retrouvailles, les sourires et la joie feront de cette soirée un événement inoubliable.</p>
           <p class="rsvp-price"><span aria-hidden="true">🥂</span> Coût de la réception&nbsp;: <strong>135&nbsp;$ par personne</strong></p>
-          <p>La salle a une capacité restreinte. Nous vous invitons donc à effectuer votre réservation en deux étapes dès que possible afin de garantir votre place.</p>
+          <p>La salle a une capacité restreinte. Nous vous invitons donc à effectuer votre réservation en deux étapes d’ici le <strong>1er mars</strong> afin de garantir votre place.</p>
         </div>
         <div class="reservation-steps">
           <section class="menu-detail-card reservation-step" aria-labelledby="reservationStepOne">
@@ -293,8 +292,8 @@
             <span class="step-number" aria-hidden="true">2</span>
             <h3 id="reservationStepTwo">Effectuez votre paiement</h3>
             <p>Par virement Interac à&nbsp;:</p>
-            <a class="menu-email" href="mailto:mariageSP@gmail.com">mariageSP@gmail.com</a>
-            <p class="payment-or">ou par carte de crédit <span class="detail-link-placeholder">ICI</span></p>
+            <a class="menu-email" href="mailto:SPmariage2027@gmail.com">SPmariage2027@gmail.com</a>
+            <p class="payment-or">ou par carte de crédit <a href="https://www.eventbrite.ca/e/mariage-de-sarah-patrick-tickets-2006600939426" target="_blank" rel="noopener noreferrer">ICI</a></p>
           </section>
         </div>
       </article>
@@ -361,6 +360,7 @@
     </div>
   </section>
 
+  <script src="site-content.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

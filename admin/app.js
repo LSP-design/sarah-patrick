@@ -75,6 +75,7 @@ function renderAdvancedFields(content) {
   const add = (key, label, value) => fields.push({ key, label, value: value || '' });
   (content.story?.paragraphs || []).forEach((value, i) => add(`story.paragraphs.${i}`, `Notre histoire — paragraphe ${i + 1}`, value));
   (content.venue?.paragraphs || []).forEach((value, i) => add(`venue.paragraphs.${i}`, `Lieu — paragraphe ${i + 1}`, value));
+  (content.venue?.detailLabels || []).forEach((value, i) => add(`venue.detailLabels.${i}`, `Lieu — étiquette ${i + 1}`, value));
   (content.venue?.details || []).forEach((value, i) => add(`venue.details.${i}`, `Lieu — détail pratique ${i + 1}`, value));
   add('venue.note', 'Lieu — conseil', content.venue?.note);
   ['description','price','deadline','stepOneCopy','stepTwoCopy','paymentOr','email'].forEach(key => add(`reservation.${key}`, `Réservation — ${key}`, content.reservation?.[key]));

@@ -87,6 +87,7 @@
     setMany('#notre-histoire > p:not(.section-kicker):not(.story-lead):not(.story-verse):not(.story-rule)', content.story?.paragraphs || [], true);
     setMany('#venueOverlay .venue-introduction > p', content.venue?.paragraphs || [], true);
     setMany('#venueOverlay .menu-detail-list dd', content.venue?.details || []);
+    setMany('#venueOverlay .menu-detail-list dt', content.venue?.detailLabels || []);
     if (content.venue?.note) document.querySelector('#venueOverlay .menu-detail-note').innerHTML = content.venue.note;
     if (content.reservation?.description) document.querySelector('#rsvpDescription').innerHTML = content.reservation.description;
     if (content.reservation?.price) document.querySelector('#rsvpOverlay .rsvp-price').innerHTML = content.reservation.price;
@@ -221,7 +222,8 @@ function enableVisualEditor(content) {
   };
   document.querySelectorAll('#notre-histoire > p:not(.section-kicker):not(.story-lead):not(.story-verse):not(.story-rule)').forEach((element, index) => entries[`story.paragraphs.${index}`] = `#notre-histoire > p:not(.section-kicker):not(.story-lead):not(.story-verse):not(.story-rule):nth-of-type(${index + 4})`);
   document.querySelectorAll('#venueOverlay .venue-introduction > p').forEach((_, index) => entries[`venue.paragraphs.${index}`] = `#venueOverlay .venue-introduction > p:nth-of-type(${index + 1})`);
-  document.querySelectorAll('#venueOverlay .menu-detail-list dd').forEach((_, index) => entries[`venue.details.${index}`] = `#venueOverlay .menu-detail-list dd:nth-of-type(${index + 1})`);
+  document.querySelectorAll('#venueOverlay .menu-detail-list dd').forEach((_, index) => entries[`venue.details.${index}`] = `#venueOverlay .menu-detail-list > div:nth-child(${index + 1}) dd`);
+  document.querySelectorAll('#venueOverlay .menu-detail-list dt').forEach((_, index) => entries[`venue.detailLabels.${index}`] = `#venueOverlay .menu-detail-list > div:nth-child(${index + 1}) dt`);
   entries['venue.note'] = '#venueOverlay .menu-detail-note';
   entries['reservation.description'] = '#rsvpDescription'; entries['reservation.price'] = '#rsvpOverlay .rsvp-price'; entries['reservation.deadline'] = '#rsvpOverlay .menu-detail-copy > p:nth-child(3)';
   entries['reservation.stepOneCopy'] = '#reservationStepOne + p'; entries['reservation.stepTwoCopy'] = '#reservationStepTwo + p'; entries['reservation.paymentOr'] = '.payment-or';

@@ -1441,14 +1441,13 @@ body.menu-open { overflow: hidden; }
   color: #51604d;
   font: italic clamp(20px, 2.2vw, 30px)/1.45 'Playfair Display', serif;
 }
-#programmeOverlay .section-kicker,
-#section-programme .section-kicker {
-  color: #42533F;
-}
 #programmeOverlay .section-kicker {
   display: inline-block;
   padding-bottom: 7px;
   border-bottom: 1px solid #c4a36a;
+}
+#section-programme .section-kicker {
+  margin-top: -14px;
 }
 .info-rule { width: 78px; height: 1px; margin: 25px 0 28px; background: #c4a36a; }
 .overlay-close {

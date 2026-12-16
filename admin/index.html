@@ -18,7 +18,6 @@
       <nav aria-label="Navigation d'administration">
         <button class="nav-item" data-view="dashboard"><span>⌂</span> Tableau de bord</button>
         <button class="nav-item active" data-view="visual-editor"><span>✎</span> Éditeur visuel</button>
-        <button class="nav-item" data-view="rsvps"><span>✓</span> Réservations <b>0</b></button>
         <button class="nav-item" data-view="payments"><span>◇</span> Paiements & dons</button>
         <button class="nav-item" data-view="photos"><span>▣</span> Photos</button>
         <button class="nav-item" data-view="settings"><span>⚙</span> Paramètres</button>
@@ -72,11 +71,6 @@
           <article class="card form-card wide"><h3>Textes détaillés</h3><p class="hint">Ces champs sont générés à partir du contenu actuellement publié.</p><div id="advancedContentFields" class="advanced-content-fields"></div></article>
           <article class="card form-card wide"><h3>Couleurs du site</h3><div class="field-grid"><label>Fond<input name="themePaper" type="color" value="#e9e1d1"></label><label>Vert principal<input name="themeGreen" type="color" value="#42533f"></label><label>Or accent<input name="themeGold" type="color" value="#c9a84c"></label></div></article>
         </form>
-      </section>
-
-      <section class="view" id="rsvps">
-        <div class="section-heading"><div><h2>Réservations</h2><p>Suivez les réponses de vos invités et leurs restrictions alimentaires.</p></div><button class="button" id="exportRsvps">Exporter en CSV</button></div>
-        <article class="card empty-state"><span>✉</span><h3>Aucune réponse pour le moment</h3><p>Dès que les réservations seront ouvertes, les réponses des invités apparaîtront ici.</p><button class="button primary" data-go="payments">Configurer les réservations</button></article>
       </section>
 
       <section class="view" id="payments">

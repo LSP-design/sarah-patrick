@@ -133,7 +133,6 @@ async function loadDashboard() {
   links.forEach(link => { document.getElementById(link.kind === 'reservation' ? 'bookingLabel' : 'giftLabel').value = link.label; document.getElementById(link.kind === 'reservation' ? 'bookingUrl' : 'giftUrl').value = link.destination_url || ''; });
   document.querySelector('#dashboard .stats article:nth-child(1) strong').textContent = rsvps.length;
   document.querySelector('#dashboard .stats article:nth-child(2) strong').textContent = rsvps.filter(r => r.attendance === 'yes').reduce((sum, r) => sum + r.party_size, 0);
-  document.querySelector('.nav-item[data-view="rsvps"] b').textContent = rsvps.length;
 }
 async function saveSite() {
   const form = new FormData(document.getElementById('siteForm'));
@@ -158,7 +157,6 @@ async function savePayments() {
 document.querySelector('[data-save="site"]')?.addEventListener('click', () => supabase ? saveSite() : notify('La base sécurisée est en cours d’activation.'));
 document.querySelector('[data-save="github-content"]').addEventListener('click', saveGitHubContent);
 document.querySelector('[data-save="payments"]').addEventListener('click', () => supabase ? savePayments() : notify('La base sécurisée est en cours d’activation.'));
-document.getElementById('exportRsvps').addEventListener('click', () => notify('L’export CSV sera disponible après l’activation des réservations.'));
 document.getElementById('uploadPhotos').addEventListener('click', () => document.querySelector('input[data-replace]').click());
 document.querySelectorAll('input[data-replace]').forEach(input => input.addEventListener('change', async () => {
   const file = input.files?.[0];

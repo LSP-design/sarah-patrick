@@ -2495,7 +2495,7 @@ body.overlay-open { overflow: hidden; }
   top: 20px;
   aspect-ratio: 2 / 3;
   object-fit: contain;
-  background: #fff;
+  background: var(--action-beige, #FBF8F1);
 }
 
 #programmeOverlay .programme-reading {

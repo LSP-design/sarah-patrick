@@ -163,10 +163,10 @@
         "reservation": "assets/menu/reservation.png",
         "gifts": "assets/menu/cadeaux.png",
         "contact": "assets/menu/contact-floral.png",
-        "storyTopLeft": "assets/source-photos/story-left-final.jpg",
+        "storyTopLeft": "assets/source-photos/story-red.jpg",
         "storyTopRight": "assets/source-photos/story-close.jpg",
         "storyBottomLeft": "assets/source-photos/story-drive.jpg",
-        "storyBottomRight": "assets/source-photos/story-red.jpg"
+        "storyBottomRight": "assets/source-photos/story-left-final.jpg"
     },
     "theme": {
         "paper": "#e9e1d1",

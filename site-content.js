@@ -102,6 +102,7 @@
     setMany('#giftsOverlay .menu-detail-copy > p', content.gifts?.paragraphs?.slice(0, 3) || [], true);
     const giftThanks = document.querySelector('#giftsOverlay .menu-thank-you'); if (giftThanks && content.gifts?.paragraphs?.[3]) giftThanks.innerHTML = content.gifts.paragraphs[3];
     if (content.gifts?.email) { const link = document.querySelector('#giftsOverlay .menu-email'); if (link) { link.textContent = content.gifts.email; link.href = `mailto:${content.gifts.email}`; } }
+    if (content.links?.giftPaymentUrl) { const row = document.querySelector('.gift-payment-or'); const slot = row?.querySelector('.detail-link-placeholder'); if (row && slot) { const link = document.createElement('a'); link.href = content.links.giftPaymentUrl; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = content.gifts?.giftLabel || 'Contribuer'; slot.replaceWith(link); row.hidden = false; } }
     if (content.contact?.intro) document.querySelector('#contactOverlay .menu-detail-copy > p:first-child').innerHTML = content.contact.intro;
     if (content.contact?.email) { const link = document.querySelector('#contactOverlay .menu-email'); if (link) { link.innerHTML = content.contact.email; link.href = `mailto:${content.contact.email.replace('&amp;', '&')}`; } }
     if (content.contact?.thanks) document.querySelector('#contactOverlay .menu-thank-you').innerHTML = content.contact.thanks;

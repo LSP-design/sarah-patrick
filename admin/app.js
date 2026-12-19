@@ -66,7 +66,7 @@ async function loadGitHubContent() {
   setGitHubField('themePaper', content.theme?.paper); setGitHubField('themeGreen', content.theme?.green); setGitHubField('themeGold', content.theme?.gold);
   document.getElementById('cardPaymentUrl').value = content.reservation?.cardPaymentUrl || '';
   document.getElementById('bookingUrl').value = content.links?.reservationForm || '';
-  document.getElementById('giftUrl').value = content.links?.giftEmail || '';
+  document.getElementById('giftUrl').value = content.links?.giftPaymentUrl || '';
   if (content.reservation?.bookingLabel) document.getElementById('bookingLabel').value = content.reservation.bookingLabel;
   if (content.gifts?.giftLabel) document.getElementById('giftLabel').value = content.gifts.giftLabel;
   renderAdvancedFields(content);
@@ -152,7 +152,7 @@ async function savePayments() {
   const cardPaymentUrl = document.getElementById('cardPaymentUrl').value.trim();
   const bookingLabel = document.getElementById('bookingLabel').value.trim();
   const giftLabel = document.getElementById('giftLabel').value.trim();
-  content.links = { ...content.links, reservationForm: bookingUrl, giftEmail: giftUrl };
+  content.links = { ...content.links, reservationForm: bookingUrl, giftPaymentUrl: giftUrl };
   content.reservation = { ...content.reservation, cardPaymentUrl, bookingLabel };
   content.gifts = { ...content.gifts, giftLabel };
   const update = await fetch('/api/github/content', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(content) });

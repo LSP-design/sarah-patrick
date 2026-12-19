@@ -37,6 +37,7 @@
     'overlays.reservationTitle': ['#rsvpTitle'],
     'overlays.reservationStepOneTitle': ['#reservationStepOne'],
     'overlays.reservationStepTwoTitle': ['#reservationStepTwo'],
+    'reservation.bookingLabel': ['.reservation-form-link'],
     'overlays.programmeTitle': ['#programmeTitle'],
     'overlays.programmeIntro': ['.programme-intro'],
     'overlays.giftsKicker': ['#giftsOverlay .section-kicker'],
@@ -250,6 +251,7 @@ function enableVisualEditor(content) {
   entries['venue.note'] = '#venueOverlay .menu-detail-note';
   entries['reservation.description'] = '#rsvpDescription'; entries['reservation.price'] = '#rsvpOverlay .rsvp-price'; entries['reservation.deadline'] = '#rsvpOverlay .menu-detail-copy > p:nth-child(3)';
   entries['reservation.stepOneCopy'] = '#reservationStepOne + p'; entries['reservation.stepTwoCopy'] = '#reservationStepTwo + p'; entries['reservation.paymentOr'] = '.payment-or';
+  entries['reservation.bookingLabel'] = '.reservation-form-link';
   document.querySelectorAll('#giftsOverlay .menu-detail-copy > p').forEach((_, index) => entries[`gifts.paragraphs.${index}`] = `#giftsOverlay .menu-detail-copy > p:nth-of-type(${index + 1})`);
   entries['gifts.paragraphs.3'] = '#giftsOverlay .menu-thank-you'; entries['contact.intro'] = '#contactOverlay .menu-detail-copy > p:first-child'; entries['contact.thanks'] = '#contactOverlay .menu-thank-you';
   document.querySelectorAll('.programme-timeline li').forEach((_, index) => { entries[`programme.items.${index}.time`] = `.programme-timeline li:nth-child(${index + 1}) time`; entries[`programme.items.${index}.title`] = `.programme-timeline li:nth-child(${index + 1}) h3`; entries[`programme.items.${index}.description`] = `.programme-timeline li:nth-child(${index + 1}) p`; });

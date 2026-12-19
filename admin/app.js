@@ -67,6 +67,8 @@ async function loadGitHubContent() {
   document.getElementById('cardPaymentUrl').value = content.reservation?.cardPaymentUrl || '';
   document.getElementById('bookingUrl').value = content.links?.reservationForm || '';
   document.getElementById('giftUrl').value = content.links?.giftEmail || '';
+  if (content.reservation?.bookingLabel) document.getElementById('bookingLabel').value = content.reservation.bookingLabel;
+  if (content.gifts?.giftLabel) document.getElementById('giftLabel').value = content.gifts.giftLabel;
   renderAdvancedFields(content);
 }
 function renderAdvancedFields(content) {
@@ -148,8 +150,11 @@ async function savePayments() {
   const bookingUrl = document.getElementById('bookingUrl').value.trim();
   const giftUrl = document.getElementById('giftUrl').value.trim();
   const cardPaymentUrl = document.getElementById('cardPaymentUrl').value.trim();
+  const bookingLabel = document.getElementById('bookingLabel').value.trim();
+  const giftLabel = document.getElementById('giftLabel').value.trim();
   content.links = { ...content.links, reservationForm: bookingUrl, giftEmail: giftUrl };
-  content.reservation = { ...content.reservation, cardPaymentUrl };
+  content.reservation = { ...content.reservation, cardPaymentUrl, bookingLabel };
+  content.gifts = { ...content.gifts, giftLabel };
   const update = await fetch('/api/github/content', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(content) });
   const result = await update.json().catch(() => ({}));
   notify(update.ok ? 'Liens publiés. Ils sont maintenant actifs sur le site.' : (result.error || 'Publication impossible.'));

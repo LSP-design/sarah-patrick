@@ -140,7 +140,8 @@
         "stepTwoCopy": "Par virement Interac à&nbsp;:",
         "paymentOr": "ou par carte de crédit <span class=\"detail-link-placeholder\">ICI</span>",
         "cardPaymentUrl": "https://www.eventbrite.ca/e/mariage-de-sarah-patrick-tickets-2006600939426",
-        "email": "SPmariage2027@gmail.com"
+        "email": "SPmariage2027@gmail.com",
+        "bookingLabel": "Remplir le formulaire de réservation"
     },
     "gifts": {
         "paragraphs": [
@@ -149,7 +150,8 @@
             "Par simplicité de processus, vous pouvez envoyer un virement électronique à&nbsp;:",
             "Merci du fond du cœur pour votre présence à nos côtés et votre générosité&nbsp;!"
         ],
-        "email": "cadeauxmariageSP@gmail.com"
+        "email": "cadeauxmariageSP@gmail.com",
+        "giftLabel": "Contribuer"
     },
     "contact": {
         "intro": "Pour obtenir plus d’informations, communiquez avec la personne qui vous a transmis cette invitation ou envoyez votre question à&nbsp;:",

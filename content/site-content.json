@@ -139,7 +139,7 @@
         "stepOneCopy": "Veuillez compléter le formulaire officiel pour confirmer votre présence.",
         "stepTwoCopy": "Par virement Interac à&nbsp;:",
         "paymentOr": "ou par carte de crédit <span class=\"detail-link-placeholder\">ICI</span>",
-        "cardPaymentUrl": "https://www.eventbrite.ca/e/mariage-de-sarah-patrick-tickets-2006600939426",
+        "cardPaymentUrl": "https://buy.stripe.com/6oUbJ2d6taFEeKh3K2eAg02",
         "email": "SPmariage2027@gmail.com",
         "bookingLabel": "Remplir le formulaire de réservation"
     },
@@ -178,7 +178,7 @@
     "links": {
         "reservationForm": "https://forms.gle/kXfWiA9FhWAjgwGt6",
         "giftEmail": "mailto:cadeauxmariageSP@gmail.com",
-        "giftPaymentUrl": "",
+        "giftPaymentUrl": "https://buy.stripe.com/6oUbJ2d6taFEeKh3K2eAg02",
         "contactEmail": "mailto:mariageS%26P@gmail.com"
     }
 }

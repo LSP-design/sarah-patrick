@@ -2507,6 +2507,7 @@ body.overlay-open { overflow: hidden; }
 #programmeOverlay .programme-cover {
   position: static;
   width: min(72%, 260px);
+  max-height: none;
   aspect-ratio: 2 / 3;
   margin: 0 auto 36px;
   object-fit: contain;

@@ -2521,44 +2521,44 @@ body.overlay-open { overflow: hidden; }
 
 @media (min-width: 761px) {
   #programmeOverlay .programme-layout {
-    max-width: 640px;
+    max-width: min(90%, 900px);
     margin: 0 auto;
   }
 
   #programmeOverlay .programme-cover {
-    width: min(65%, 440px);
-    margin: 0 auto 44px;
+    width: min(85%, 620px);
+    margin: 0 auto 56px;
   }
 
   #programmeOverlay .programme-reading {
-    max-width: 640px;
+    max-width: min(90%, 900px);
   }
 
   #programmeOverlay .programme-intro {
-    font-size: 22px;
+    font-size: clamp(22px, 2vw, 28px);
   }
 
   .programme-timeline li {
-    padding: 28px 0 28px 26px;
-    gap: 9px;
+    padding: 34px 0 34px 34px;
+    gap: 11px;
   }
 
   .programme-timeline li::before {
-    top: 36px;
-    width: 9px;
-    height: 9px;
+    top: 44px;
+    width: 11px;
+    height: 11px;
   }
 
   .programme-timeline time {
-    font-size: 14px;
+    font-size: 16px;
   }
 
   .programme-timeline h3 {
-    font-size: 20px;
+    font-size: 24px;
   }
 
   #programmeOverlay .programme-timeline p {
-    font-size: 16px;
+    font-size: 18px;
   }
 }
 

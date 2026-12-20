@@ -2522,50 +2522,63 @@ body.overlay-open { overflow: hidden; }
 
 @media (min-width: 761px) {
   #programmeOverlay .programme-overlay-kicker {
-    font-size: 18px;
+    font-size: 22px;
     letter-spacing: 0.2em;
-    margin-bottom: 24px;
+    margin-bottom: 28px;
   }
 
   #programmeOverlay .programme-layout {
-    max-width: min(94%, 1200px);
+    width: 96%;
+    max-width: none;
     margin: 0 auto;
   }
 
   #programmeOverlay .programme-cover {
-    width: min(58%, 500px);
-    margin: 0 auto 56px;
+    width: min(70%, 720px);
+    margin: 0 auto 64px;
   }
 
   #programmeOverlay .programme-reading {
-    max-width: min(94%, 1200px);
+    width: 100%;
+    max-width: none;
+    margin: 0 auto;
   }
 
-  #programmeOverlay .programme-intro {
-    font-size: clamp(24px, 2.2vw, 30px);
+  #programmeOverlay .programme-reading .programme-intro {
+    max-width: none;
+    margin: 0 auto 28px;
+    text-align: center;
+    font-size: clamp(28px, 2.6vw, 38px);
   }
 
-  .programme-timeline li {
-    padding: 36px 0 36px 38px;
-    gap: 12px;
+  #programmeOverlay .programme-timeline li {
+    text-align: center;
+    justify-items: center;
+    padding: 40px 24px;
+    gap: 14px;
   }
 
-  .programme-timeline li::before {
-    top: 46px;
-    width: 12px;
-    height: 12px;
+  #programmeOverlay .programme-timeline li::before {
+    display: none;
   }
 
-  .programme-timeline time {
-    font-size: 17px;
+  #programmeOverlay .programme-timeline li > div {
+    width: 100%;
   }
 
-  .programme-timeline h3 {
-    font-size: 26px;
+  #programmeOverlay .programme-timeline time {
+    font-size: 22px;
   }
 
-  #programmeOverlay .programme-timeline p {
-    font-size: 19px;
+  #programmeOverlay .programme-timeline h3 {
+    font-size: 34px;
+    margin-bottom: 8px;
+  }
+
+  #programmeOverlay .programme-timeline li p {
+    max-width: none;
+    margin: 0 auto;
+    font-size: 24px;
   }
 }
 

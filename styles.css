@@ -2522,50 +2522,50 @@ body.overlay-open { overflow: hidden; }
 
 @media (min-width: 761px) {
   #programmeOverlay .programme-overlay-kicker {
-    font-size: 20px;
-    letter-spacing: 0.22em;
-    margin-bottom: 24px;
+    font-size: 16px;
+    letter-spacing: 0.2em;
+    margin-bottom: 20px;
   }
 
   #programmeOverlay .programme-layout {
-    max-width: min(92%, 1000px);
+    max-width: 720px;
     margin: 0 auto;
   }
 
   #programmeOverlay .programme-cover {
-    width: min(95%, 760px);
-    margin: 0 auto 64px;
+    width: min(50%, 360px);
+    margin: 0 auto 48px;
   }
 
   #programmeOverlay .programme-reading {
-    max-width: min(92%, 1000px);
+    max-width: 720px;
   }
 
   #programmeOverlay .programme-intro {
-    font-size: clamp(26px, 2.6vw, 34px);
+    font-size: clamp(20px, 2vw, 24px);
   }
 
   .programme-timeline li {
-    padding: 38px 0 38px 40px;
-    gap: 13px;
+    padding: 30px 0 30px 32px;
+    gap: 10px;
   }
 
   .programme-timeline li::before {
-    top: 50px;
-    width: 13px;
-    height: 13px;
+    top: 40px;
+    width: 11px;
+    height: 11px;
   }
 
   .programme-timeline time {
-    font-size: 19px;
+    font-size: 15px;
   }
 
   .programme-timeline h3 {
-    font-size: 30px;
+    font-size: 21px;
   }
 
   #programmeOverlay .programme-timeline p {
-    font-size: 22px;
+    font-size: 16px;
   }
 }
 

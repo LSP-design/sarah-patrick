@@ -2515,7 +2515,51 @@ body.overlay-open { overflow: hidden; }
 
 #programmeOverlay .programme-reading {
   max-width: 760px;
+  margin: 0 auto;
   padding-top: 0;
+}
+
+@media (min-width: 761px) {
+  #programmeOverlay .programme-layout {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  #programmeOverlay .programme-cover {
+    width: min(65%, 440px);
+    margin: 0 auto 44px;
+  }
+
+  #programmeOverlay .programme-reading {
+    max-width: 640px;
+  }
+
+  #programmeOverlay .programme-intro {
+    font-size: 22px;
+  }
+
+  .programme-timeline li {
+    padding: 28px 0 28px 26px;
+    gap: 9px;
+  }
+
+  .programme-timeline li::before {
+    top: 36px;
+    width: 9px;
+    height: 9px;
+  }
+
+  .programme-timeline time {
+    font-size: 14px;
+  }
+
+  .programme-timeline h3 {
+    font-size: 20px;
+  }
+
+  #programmeOverlay .programme-timeline p {
+    font-size: 16px;
+  }
 }
 
 #programmeOverlay .programme-intro {

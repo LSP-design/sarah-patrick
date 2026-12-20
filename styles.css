@@ -1700,11 +1700,6 @@ body.menu-open { overflow: hidden; }
   padding-bottom: 7px;
   border-bottom: 1px solid #c4a36a;
 }
-@media (min-width: 761px) {
-  #programmeOverlay .programme-overlay-kicker {
-    display: none;
-  }
-}
 #section-programme .section-kicker {
   margin-top: -14px;
 }
@@ -2506,15 +2501,14 @@ body.overlay-open { overflow: hidden; }
 }
 
 #programmeOverlay .programme-layout {
-  grid-template-columns: minmax(250px, 360px) minmax(0, 1fr);
-  gap: clamp(42px, 6vw, 86px);
-  align-items: start;
+  display: block;
 }
 
 #programmeOverlay .programme-cover {
-  position: sticky;
-  top: 20px;
+  position: static;
+  width: min(72%, 260px);
   aspect-ratio: 2 / 3;
+  margin: 0 auto 36px;
   object-fit: contain;
   background: var(--action-beige, #FBF8F1);
 }
@@ -2542,9 +2536,9 @@ body.overlay-open { overflow: hidden; }
 .programme-timeline li {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(135px, .42fr) minmax(0, 1fr);
-  gap: 24px;
-  padding: 20px 0 20px 22px;
+  grid-template-columns: 1fr;
+  gap: 6px;
+  padding: 18px 0 18px 20px;
   border-bottom: 1px solid rgba(196, 163, 106, .65);
 }
 
@@ -2578,28 +2572,8 @@ body.overlay-open { overflow: hidden; }
   line-height: 1.65;
 }
 
-@media (max-width: 760px) {
-  #programmeOverlay .programme-layout {
-    display: block;
-  }
-
-  #programmeOverlay .programme-cover {
-    position: static;
-    width: min(72%, 260px);
-    aspect-ratio: 2 / 3;
-    margin: 0 auto 36px;
-    object-fit: contain;
-  }
-
-  #programmeOverlay .programme-reading h2 {
-    font-size: 54px;
-  }
-
-  .programme-timeline li {
-    grid-template-columns: 1fr;
-    gap: 6px;
-    padding: 18px 0 18px 20px;
-  }
+#programmeOverlay .programme-reading h2 {
+  font-size: 54px;
 }
 
 /* Mobile home: every section previews its content before opening the overlay. */

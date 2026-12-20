@@ -2564,7 +2564,8 @@ body.overlay-open { overflow: hidden; }
   }
 
   #programmeOverlay .programme-timeline li::before {
-    display: none;
+    top: 22px;
+    left: 4px;
   }
 
   #programmeOverlay .programme-timeline li > div {

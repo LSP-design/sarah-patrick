@@ -1,3 +1,4 @@
+import { hasAdminSession } from '../auth/validate-session.js';
 function cookieValue(header, name) {
   return Object.fromEntries((header || '').split(';').filter(Boolean).map(part => part.trim().split('=')))[name];
 }
@@ -15,7 +16,7 @@ async function githubFile(token) {
 
 export default async function handler(req, res) {
   const session = cookieValue(req.headers.cookie, 'admin_session'); const githubCookie = cookieValue(req.headers.cookie, 'github_token'); const token = githubCookie || process.env.GITHUB_SERVER_TOKEN;
-  if (!session && !githubCookie) { console.error('[admin/api/github/content] no admin_session cookie on request'); return res.status(401).json({ error: 'Session administrateur requise.' }); }
+  if (!hasAdminSession(req.headers.cookie)) { console.error('[admin/api/github/content] no admin_session cookie on request'); return res.status(401).json({ error: 'Session administrateur requise.' }); }
   if (!token) { console.error('[admin/api/github/content] no github token available (GITHUB_SERVER_TOKEN unset?)'); return res.status(401).json({ error: 'Connectez-vous avec GitHub pour gérer le contenu.' }); }
   try {
     const { url, data } = await githubFile(token);

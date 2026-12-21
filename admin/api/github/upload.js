@@ -1,3 +1,4 @@
+import { hasAdminSession } from '../auth/validate-session.js';
 function getCookie(header, name) {
   return Object.fromEntries((header || '').split(';').filter(Boolean).map(part => part.trim().split('=')))[name];
 }
@@ -5,7 +6,7 @@ function getCookie(header, name) {
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
   const session = getCookie(req.headers.cookie, 'admin_session'); const token = getCookie(req.headers.cookie, 'github_token') || process.env.GITHUB_SERVER_TOKEN;
-  if (!session && !getCookie(req.headers.cookie, 'github_token')) return res.status(401).json({ error: 'Session administrateur requise.' });
+  if (!hasAdminSession(req.headers.cookie)) return res.status(401).json({ error: 'Session administrateur requise.' });
   if (!token) return res.status(401).json({ error: 'Connectez-vous avec GitHub avant de remplacer une photo.' });
   const { path, content, name } = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
   const allowed = /^(assets\/(source-photos|venue|menu)\/[^/]+\.(?:jpg|jpeg|png|webp))$/i;
